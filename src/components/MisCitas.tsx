@@ -877,17 +877,17 @@ export function MisCitas({ userType, onNavigate }: MisCitasProps) {
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
                     {puedeUnirseVideollamada(cita) && (
-                      <Button size="sm" onClick={() => handleUnirseVideollamada(cita)} className="bg-teal-600 hover:bg-teal-700 text-white min-h-10">Unirse a Videollamada</Button>
+                      <Button size="sm" onClick={() => handleUnirseVideollamada(cita)} className="bg-teal-600 hover:bg-teal-700 text-white min-h-10 flex-1 sm:flex-none">Unirse a Videollamada</Button>
                     )}
                     {esEstado(cita.estado, ESTADO_CITA.PENDIENTE) && userType === 'psicologo' && (
-                      <Button size="sm" variant="outline" onClick={() => handleConfirmarCita(cita.citaid)} className="border-green-600 text-green-400 hover:bg-green-600/20 min-h-10">
+                      <Button size="sm" variant="outline" onClick={() => handleConfirmarCita(cita.citaid)} className="border-green-600 text-green-400 hover:bg-green-600/20 min-h-10 flex-1 sm:flex-none">
                         Confirmar Cita
                       </Button>
                     )}
                     {userType === 'psicologo' && (
-                      <Button size="sm" variant="outline" onClick={() => handleModificarCita(cita.citaid)} className="border-sky-500/60 text-sky-300 hover:bg-sky-500/15 min-h-10">
+                      <Button size="sm" variant="outline" onClick={() => handleModificarCita(cita.citaid)} className="border-sky-500/60 text-sky-300 hover:bg-sky-500/15 min-h-10 flex-1 sm:flex-none">
                         <Edit className="w-4 h-4 mr-2" />
                         Modificar
                       </Button>
@@ -897,7 +897,7 @@ export function MisCitas({ userType, onNavigate }: MisCitasProps) {
                         variant="outline"
                         size="sm"
                         onClick={() => handleModificarCita(cita.citaid)}
-                        className="border-sky-500/60 text-sky-300 hover:bg-sky-500/15 min-h-10"
+                        className="border-sky-500/60 text-sky-300 hover:bg-sky-500/15 min-h-10 flex-1 sm:flex-none"
                       >
                         Reagendar
                       </Button>
@@ -906,7 +906,7 @@ export function MisCitas({ userType, onNavigate }: MisCitasProps) {
                       variant="outline"
                       size="sm"
                       onClick={() => setCitaACancelar(cita.citaid)}
-                      className="border-red-600/70 text-red-400 hover:bg-red-600/20 min-h-10"
+                      className="border-red-600/70 text-red-400 hover:bg-red-600/20 min-h-10 flex-1 sm:flex-none"
                     >
                       <Trash2 className="w-4 h-4 mr-2" />
                       Cancelar

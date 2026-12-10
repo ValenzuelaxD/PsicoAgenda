@@ -8,10 +8,12 @@ import {
   Clock,
   FileText,
   Lock,
+  Menu,
   ShieldCheck,
   TrendingUp,
   Users,
   Video,
+  X,
 } from "lucide-react";
 import "../styles/landing.css";
 
@@ -19,6 +21,7 @@ type PreviewTab = "agenda" | "zoom" | "historial";
 
 export default function LandingPage() {
   const [previewTab, setPreviewTab] = useState<PreviewTab>("agenda");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>(".landing-reveal"));
@@ -81,27 +84,47 @@ export default function LandingPage() {
   return (
     <div className="landing-root">
       <header className="landing-nav">
-        <a className="landing-brand" href="#">
-          <img className="landing-logo-mark" src="/favicon.png" alt="Logo de PsicoAgenda" />
-          <div className="landing-brand-text">
-            <span className="landing-logo">PsicoAgenda</span>
-            <span className="landing-tagline">Gestión clínica con calidez y orden</span>
+        <div className="landing-nav-row">
+          <a className="landing-brand" href="#">
+            <img className="landing-logo-mark" src="/favicon.png" alt="Logo de PsicoAgenda" />
+            <div className="landing-brand-text">
+              <span className="landing-logo">PsicoAgenda</span>
+              <span className="landing-tagline">Gestión clínica con calidez y orden</span>
+            </div>
+          </a>
+          <div className="landing-nav-mobile-right">
+            <a className="landing-nav-cta" href="/app">
+              Entrar
+              <ArrowRight size={15} />
+            </a>
+            <button
+              type="button"
+              className="landing-menu-toggle"
+              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
-        </a>
-        <nav className="landing-nav-actions" aria-label="Navegación principal">
-          <a className="landing-link" href="#funcionalidades">
+        </div>
+        <nav
+          className={`landing-nav-actions ${mobileMenuOpen ? "is-open" : ""}`}
+          aria-label="Navegación principal"
+        >
+          <a className="landing-link" href="#funcionalidades" onClick={() => setMobileMenuOpen(false)}>
             Funcionalidades
           </a>
-          <a className="landing-link" href="#para-quien">
+          <a className="landing-link" href="#para-quien" onClick={() => setMobileMenuOpen(false)}>
             Para quién
           </a>
-          <a className="landing-link" href="#seguridad">
+          <a className="landing-link" href="#seguridad" onClick={() => setMobileMenuOpen(false)}>
             Seguridad
           </a>
-          <a className="landing-link" href="#faq">
+          <a className="landing-link" href="#faq" onClick={() => setMobileMenuOpen(false)}>
             FAQ
           </a>
-          <a className="landing-nav-cta" href="/app">
+          <a className="landing-nav-cta landing-nav-cta--desktop" href="/app">
             Entrar
             <ArrowRight size={15} />
           </a>

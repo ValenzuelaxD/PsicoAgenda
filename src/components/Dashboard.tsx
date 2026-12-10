@@ -229,6 +229,14 @@ export function Dashboard({
               <button
                 type="button"
                 onClick={() => setCommandOpen(true)}
+                className="inline-flex sm:hidden min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-700/80 bg-slate-900/60 text-slate-200 hover:bg-slate-800"
+                aria-label="Abrir navegación rápida"
+              >
+                <Search className="w-4 h-4 text-teal-400" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setCommandOpen(true)}
                 className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800/80 text-slate-300 text-xs transition-colors"
                 aria-label="Abrir navegación rápida"
               >
@@ -250,8 +258,11 @@ export function Dashboard({
         </div>
 
         <div 
-          className="relative z-10 p-4 sm:p-6 lg:p-8 flex flex-col"
-          style={{ minHeight: 'calc(100vh - 72px)' }}
+          className="relative z-10 p-3 sm:p-6 lg:p-8 flex flex-col"
+          style={{
+            minHeight: 'calc(100vh - 72px)',
+            paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom, 0px))',
+          }}
         >
           <div 
             className={`theme-readable relative z-10 flex flex-col flex-1 min-h-0 ${themePreferences.mode === 'light' ? 'theme-light' : ''}`}

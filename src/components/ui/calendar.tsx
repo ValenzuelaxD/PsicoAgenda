@@ -50,11 +50,11 @@ function Calendar({
         head_row: "h-9",
         head_cell:
           "text-slate-400 font-normal text-[0.8rem] text-center align-middle",
-        row: "h-12",
-        cell: "h-12 p-1 text-center align-middle relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-slate-800/40 [&:has([aria-selected])]:bg-slate-700/30 first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+        row: "h-10 sm:h-12",
+        cell: "h-10 sm:h-12 p-0.5 sm:p-1 text-center align-middle relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-slate-800/40 [&:has([aria-selected])]:bg-slate-700/30 first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
         day: cn(
           buttonVariants({ variant: "ghost" }),
-          "h-full w-full mx-0 p-0 text-base font-normal text-slate-200 rounded-lg aria-selected:opacity-100 hover:bg-slate-700 hover:text-white"
+          "h-full w-full mx-0 p-0 text-sm sm:text-base font-normal text-slate-200 rounded-lg aria-selected:opacity-100 hover:bg-slate-700 hover:text-white"
         ),
         day_range_start:
           "day-range-start rounded-l-md aria-selected:bg-teal-600 aria-selected:text-white",

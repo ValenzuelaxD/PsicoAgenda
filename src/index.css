@@ -4382,6 +4382,12 @@ body {
   .sm\:grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .sm\:h-12 {
+    height: 3rem;
+  }
+  .sm\:flex-none {
+    flex: none;
+  }
 }
 
 @media (min-width: 64rem) {
@@ -4432,5 +4438,37 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   *, *::before, *::after {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01s !important;
+  }
+}
+
+/* Mobile responsiveness & iOS Safari polish */
+html, body {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"] {
+    max-width: calc(100vw - 1.5rem) !important;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 1.15rem;
+  }
+
+  [data-slot="hover-card-content"] {
+    max-width: calc(100vw - 1.5rem) !important;
+  }
+
+  [data-slot="tabs-list"] {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }

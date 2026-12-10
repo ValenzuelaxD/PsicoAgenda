@@ -38,6 +38,32 @@
   border-bottom: 1px solid var(--landing-border);
 }
 
+.landing-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.landing-nav-mobile-right {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.landing-menu-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--landing-radius-sm);
+  border: 1px solid var(--landing-border-strong);
+  background: var(--landing-surface);
+  color: var(--landing-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
 .landing-brand {
   display: inline-flex;
   align-items: center;
@@ -804,8 +830,16 @@
   .landing-nav {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.65rem;
-    padding: 0.85rem 1.1rem;
+    gap: 0;
+    padding: 0.75rem 1rem;
+  }
+
+  .landing-nav-row {
+    width: 100%;
+  }
+
+  .landing-nav-mobile-right {
+    display: inline-flex;
   }
 
   .landing-tagline {
@@ -813,16 +847,98 @@
   }
 
   .landing-nav-actions {
-    gap: 0.75rem;
-    justify-content: space-between;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--landing-border);
+  }
+
+  .landing-nav-actions.is-open {
+    display: flex;
+  }
+
+  .landing-nav-cta--desktop {
+    display: none;
   }
 
   .landing-link {
-    font-size: 0.84rem;
+    font-size: 0.95rem;
+    padding: 0.65rem 0.4rem;
+    border-radius: var(--landing-radius-sm);
+  }
+
+  .landing-hero {
+    padding: 2rem 1rem 2.75rem;
+    gap: 2rem;
+  }
+
+  .landing-title {
+    font-size: 2rem;
+  }
+
+  .landing-subtitle {
+    font-size: 0.96rem;
+  }
+
+  .landing-cta-row {
+    flex-direction: column;
+  }
+
+  .landing-cta-row .landing-button,
+  .landing-cta-actions .landing-button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .landing-cta-actions {
+    width: 100%;
+    flex-direction: column;
   }
 
   .landing-preview-topbar {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .landing-preview-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .landing-preview-tabs button {
+    padding: 0.45rem 0.4rem;
+    text-align: center;
+  }
+
+  .landing-preview-body {
+    padding: 1rem;
+    min-height: auto;
+  }
+
+  .landing-timeline-item {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .landing-section {
+    padding: 2.75rem 1rem;
+  }
+
+  .landing-problem,
+  .landing-split {
+    padding: 2.75rem 1rem;
+  }
+
+  .landing-cta-inner {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .landing-footer {
+    padding: 2rem 1rem 2.5rem;
   }
 }

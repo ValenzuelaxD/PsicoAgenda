@@ -498,11 +498,11 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
               Resumen de tu jornada clínica, citas y pacientes activos
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <Button
               type="button"
               onClick={() => onNavigate('programar-cita')}
-              className="bg-teal-600 hover:bg-teal-700 text-white"
+              className="bg-teal-600 hover:bg-teal-700 text-white flex-1 sm:flex-none min-h-11"
             >
               <Calendar className="w-4 h-4 mr-2" />
               Programar Cita
@@ -511,7 +511,7 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
               type="button"
               variant="outline"
               onClick={() => onNavigate('citas')}
-              className="border-slate-600 text-slate-200 hover:bg-slate-800"
+              className="border-slate-600 text-slate-200 hover:bg-slate-800 flex-1 sm:flex-none min-h-11"
             >
               Gestionar Citas
             </Button>
