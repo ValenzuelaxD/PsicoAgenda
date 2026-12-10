@@ -1,12 +1,13 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Autenticar } from './components/Autenticar';
-import { Dashboard } from './components/Dashboard';
 import { SplashScreen } from './components/SplashScreen';
 import { LoadingSplash } from './components/LoadingSplash';
-import { Toaster } from 'sonner';
+import { Toaster, toast } from 'sonner';
 import { API_ENDPOINTS } from './utils/api';
 import { ThemePreferences, loadThemePreferences } from './utils/theme';
+
+const Dashboard = lazy(() => import('./components/Dashboard').then((m) => ({ default: m.Dashboard })));
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
@@ -19,40 +20,54 @@ export default function App() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
-  // Verificar si hay sesión válida al cargar
+  // Verificar si hay sesión válida al cargar (restauración inmediata si ya existe token)
   useEffect(() => {
-    const checkAuthentication = () => {
-      const token = localStorage.getItem('token');
-      const user = localStorage.getItem('user');
-      
-      if (token && user) {
-        try {
-          const userData = JSON.parse(user);
-          setThemePreferences(loadThemePreferences(String(userData?.usuarioid || userData?.id || userData?.correo || userData?.email || userData?.nombre || 'anon')));
-          setUserName(userData.nombre || 'Usuario');
-          setUserPhoto(userData.fotoperfil || '');
-          setImagenTema(userData.imagentema || '');
-          setUserType(
-            userData.rol === 'admin'
-              ? 'admin'
-              : userData.rol === 'psicologa'
-                ? 'psicologo'
-                : 'paciente'
-          );
-          setIsAuthenticated(true);
-        } catch (err) {
-          console.error('Error al restaurar sesión:', err);
-          localStorage.removeItem('token');
-          localStorage.removeItem('user');
-          setIsAuthenticated(false);
-        }
+    const token = localStorage.getItem('token');
+    const user = localStorage.getItem('user');
+
+    if (token && user) {
+      try {
+        const userData = JSON.parse(user);
+        setThemePreferences(loadThemePreferences(String(userData?.usuarioid || userData?.id || userData?.correo || userData?.email || userData?.nombre || 'anon')));
+        setUserName(userData.nombre || 'Usuario');
+        setUserPhoto(userData.fotoperfil || '');
+        setImagenTema(userData.imagentema || '');
+        setUserType(
+          userData.rol === 'admin'
+            ? 'admin'
+            : userData.rol === 'psicologa'
+              ? 'psicologo'
+              : 'paciente'
+        );
+        setIsAuthenticated(true);
+        setShowSplash(false);
+        setIsCheckingAuth(false);
+        return;
+      } catch (err) {
+        console.error('Error al restaurar sesión:', err);
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        setIsAuthenticated(false);
       }
-      setIsCheckingAuth(false);
+    }
+
+    setIsCheckingAuth(false);
+  }, []);
+
+  useEffect(() => {
+    const handleSessionExpired = () => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      setIsAuthenticated(false);
+      setUserName('');
+      setUserPhoto('');
+      setImagenTema('');
+      setUserType('paciente');
+      toast.error('Tu sesión expiró. Inicia sesión nuevamente.');
     };
 
-    // Esperar a que se complete el splash antes de verificar autenticación
-    const timer = setTimeout(checkAuthentication, 1800);
-    return () => clearTimeout(timer);
+    window.addEventListener('psicoagenda:session-expired', handleSessionExpired);
+    return () => window.removeEventListener('psicoagenda:session-expired', handleSessionExpired);
   }, []);
 
   const handleLogin = (name: string, type: 'psicologo' | 'paciente' | 'admin') => {
@@ -172,16 +187,18 @@ export default function App() {
       ) : !isAuthenticated ? (
         <Autenticar onLogin={handleLogin} />
       ) : (
-        <Dashboard 
-          userName={userName} 
-          userType={userType} 
-          userPhoto={userPhoto}
-          imagenTema={imagenTema}
-          themePreferences={themePreferences}
-          onLogout={handleLogout} 
-          onProfileUpdated={refreshSessionProfile}
-          onThemeUpdated={handleThemeUpdated}
-        />
+        <Suspense fallback={<LoadingSplash message="Cargando panel..." />}>
+          <Dashboard 
+            userName={userName} 
+            userType={userType} 
+            userPhoto={userPhoto}
+            imagenTema={imagenTema}
+            themePreferences={themePreferences}
+            onLogout={handleLogout} 
+            onProfileUpdated={refreshSessionProfile}
+            onThemeUpdated={handleThemeUpdated}
+          />
+        </Suspense>
       )}
       <Toaster position="top-right" richColors />
     </MotionConfig>

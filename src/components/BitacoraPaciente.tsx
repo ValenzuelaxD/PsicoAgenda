@@ -252,7 +252,7 @@ const normalizarDetalleCaso = (detalle: CasoEspecialMeta['detalle'] | undefined)
   planSeguimiento24h: String(detalle?.planSeguimiento24h || ''),
   relacionFamiliar: String(detalle?.relacionFamiliar || '') as RelacionFamiliarOpcion | '',
   relacionFamiliarOtro: String(detalle?.relacionFamiliarOtro || ''),
-  consentimientoFamiliar: detalle?.consentimientoFamiliar === 'No' ? 'No' : 'Si',
+  consentimientoFamiliar: (detalle?.consentimientoFamiliar === 'No' ? 'No' : 'Si') as 'Si' | 'No',
   horaFueraHorario: String(detalle?.horaFueraHorario || ''),
   motivoFueraHorario: String(detalle?.motivoFueraHorario || ''),
 });

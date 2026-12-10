@@ -21,7 +21,7 @@ interface InicioProps {
 
 export function Inicio({ userName, userType, onNavigate }: InicioProps) {
   const [pacienteData, setPacienteData] = useState<PacienteDashboardData | null>(null);
-  const [psicologoData, setPsicologoData] = useState<PsicologoDashboardData | null>(null);
+  const [psicologoData, setPsicologoData] = useState<PsicologaDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [confirmandoCitaId, setConfirmandoCitaId] = useState<number | null>(null);

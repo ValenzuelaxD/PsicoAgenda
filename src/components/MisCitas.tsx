@@ -1703,7 +1703,7 @@ export function MisCitas({ userType, onNavigate }: MisCitasProps) {
                   <CheckCircle2 className="w-4 h-4 text-teal-400 stroke-2" />
                   Estado de la Cita
                 </Label>
-                <Select value={citaAEditar.estado} onValueChange={(value) => setCitaAEditar({ ...citaAEditar, estado: value })}>
+                <Select value={citaAEditar.estado} onValueChange={(value) => setCitaAEditar({ ...citaAEditar, estado: value as Cita['estado'] })}>
                   <SelectTrigger className="bg-slate-700 border-slate-600 text-slate-100">
                     <SelectValue />
                   </SelectTrigger>

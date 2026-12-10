@@ -68,6 +68,9 @@ export interface Paciente {
   fotoperfil?: string;
   edad?: number;
   sesionesTotales?: number;
+  estado?: string;
+  ultimaCita?: string | null;
+  proximaCita?: string | null;
 }
 
 // ============================================
@@ -251,6 +254,7 @@ export interface PacienteDashboardData {
     nombre: string;
     apellidopaterno: string;
     consultorio: string;
+    fotoperfil?: string;
   }>;
 }
 

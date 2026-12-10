@@ -104,10 +104,16 @@ export async function apiFetch(endpoint: string, options: RequestInit = {}) {
     headers.set('x-client-local-datetime', getClientLocalDateTime());
     headers.set('x-client-timezone', Intl.DateTimeFormat().resolvedOptions().timeZone || '');
 
-    return fetch(endpoint, {
+    const response = await fetch(endpoint, {
       ...options,
       headers,
     });
+
+    if (response.status === 401 && token && !endpoint.includes('/api/auth/')) {
+      window.dispatchEvent(new CustomEvent('psicoagenda:session-expired'));
+    }
+
+    return response;
   } catch (error) {
     console.error(`Error en fetch a ${endpoint}:`, error);
     throw error;

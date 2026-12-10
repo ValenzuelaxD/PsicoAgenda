@@ -26,7 +26,7 @@ import { Paciente, HistorialClinico } from '../utils/types';
 import { API_ENDPOINTS } from '../utils/api';
 
 interface BuscarPacienteProps {
-  onNavigate: (view: ViewType, pacienteId?: number) => void;
+  onNavigate: (view: ViewType, options?: { pacienteId?: number }) => void;
 }
 
 interface HistorialPaciente {
@@ -464,7 +464,7 @@ export function BuscarPaciente({ onNavigate }: BuscarPacienteProps) {
                       </Card>
         
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <Button onClick={() => onNavigate('bitacora', pacienteSeleccionado!.pacienteid)} className="w-full">
+                        <Button onClick={() => onNavigate('bitacora', { pacienteId: pacienteSeleccionado!.pacienteid })} className="w-full">
                           <FileText className="w-4 h-4 mr-2" />
                           Ver Bitácora
                         </Button>

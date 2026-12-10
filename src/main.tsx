@@ -2,7 +2,7 @@ import { Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 
-const App = lazy(() => import("./App.tsx"));
+const App = lazy(() => import("./App"));
 const LandingPage = lazy(() => import("./components/LandingPage"));
 
 const pathname = window.location.pathname;
