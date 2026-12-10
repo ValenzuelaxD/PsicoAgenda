@@ -9,14 +9,14 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
   useEffect(() => {
     const timer = setTimeout(() => {
       onComplete();
-    }, 1800);
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, [onComplete]);
 
   return (
     <div
-      className="fixed inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex flex-col items-center justify-center z-50"
+      className="fixed inset-0 bg-gradient-to-br from-slate-950 via-[#0a1628] to-slate-950 flex flex-col items-center justify-center z-50"
       role="status"
       aria-live="polite"
     >
@@ -24,7 +24,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
         <img
           src={logo}
           alt="PsicoAgenda"
-          className="w-36 h-36 rounded-3xl object-cover border border-slate-700/80 shadow-2xl mb-6 md:w-44 md:h-44"
+          className="w-36 h-auto mb-6 md:w-44"
           style={{ animation: 'pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite' }}
         />
 

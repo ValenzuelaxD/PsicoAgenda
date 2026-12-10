@@ -491,11 +491,31 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-0 space-y-6 sm:space-y-8">
         {/* Header */}
-        <div>
-          <h1 className="text-slate-100 mb-2">Bienvenido/a, {userName}</h1>
-          <p className="text-slate-300">
-            Panel de control para gestión de pacientes y citas
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-slate-100 mb-1 text-2xl font-semibold tracking-tight">Bienvenido/a, {userName}</h1>
+            <p className="text-slate-300 text-sm sm:text-base">
+              Resumen de tu jornada clínica, citas y pacientes activos
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              onClick={() => onNavigate('programar-cita')}
+              className="bg-teal-600 hover:bg-teal-700 text-white"
+            >
+              <Calendar className="w-4 h-4 mr-2" />
+              Programar Cita
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onNavigate('citas')}
+              className="border-slate-600 text-slate-200 hover:bg-slate-800"
+            >
+              Gestionar Citas
+            </Button>
+          </div>
         </div>
 
         {/* Stats Cards */}
@@ -504,11 +524,13 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-slate-400 mb-1">Citas Hoy</p>
-                  <p className="text-slate-100">{psicologoData.citasHoy.length} Sesiones</p>
+                  <p className="text-slate-400 text-sm mb-1">Citas Hoy</p>
+                  <p className="text-slate-100 text-xl font-semibold tabular-nums">
+                    {psicologoData.citasHoy.length} {psicologoData.citasHoy.length === 1 ? 'Sesión' : 'Sesiones'}
+                  </p>
                 </div>
-                <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg">
-                  <Calendar className="w-6 h-6 text-white stroke-2" />
+                <div className="w-12 h-12 bg-teal-500/15 border border-teal-500/30 rounded-xl flex items-center justify-center">
+                  <Calendar className="w-6 h-6 text-teal-300 stroke-2" />
                 </div>
               </div>
             </CardContent>
@@ -518,8 +540,10 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-slate-400 mb-1">Pacientes Activos</p>
-                  <p className="text-slate-100">{psicologoData.pacientesActivos} {psicologoData.pacientesActivos === 1 ? 'Paciente' : 'Pacientes'}</p>
+                  <p className="text-slate-400 text-sm mb-1">Pacientes Activos</p>
+                  <p className="text-slate-100 text-xl font-semibold tabular-nums">
+                    {psicologoData.pacientesActivos} {psicologoData.pacientesActivos === 1 ? 'Paciente' : 'Pacientes'}
+                  </p>
                 </div>
                 <div className="w-12 h-12 bg-sky-500/15 border border-sky-500/30 rounded-xl flex items-center justify-center">
                   <TrendingUp className="w-6 h-6 text-sky-300 stroke-2" />
@@ -528,14 +552,16 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
             </CardContent>
           </Card>
 
-          <Card className="border-slate-600 shadow-lg hover:shadow-xl transition-shadow bg-slate-800/50 backdrop-blur-sm">
+          <Card className="border-slate-600/80 shadow-lg hover:shadow-xl transition-shadow bg-slate-800/50 backdrop-blur-sm">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-slate-400 mb-1">Esta Semana</p>
-                  <p className="text-slate-100">{psicologoData.citasSemana} Citas</p>
+                  <p className="text-slate-400 text-sm mb-1">Esta Semana</p>
+                  <p className="text-slate-100 text-xl font-semibold tabular-nums">
+                    {psicologoData.citasSemana} {psicologoData.citasSemana === 1 ? 'Cita' : 'Citas'}
+                  </p>
                 </div>
-                <div className="w-12 h-12 bg-gradient-to-br from-slate-600 to-slate-700 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-slate-700/60 border border-slate-600 rounded-xl flex items-center justify-center">
                   <Clock className="w-6 h-6 text-slate-200 stroke-2" />
                 </div>
               </div>

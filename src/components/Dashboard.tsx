@@ -1,9 +1,10 @@
 import { useState, useEffect, Suspense, lazy } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sidebar } from './Sidebar';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import useIsMobile from '../hooks/useIsMobile';
 import { NotificationCenter } from './NotificationCenter';
+import { CommandPalette } from './CommandPalette';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ThemePreferences, buildThemeShellStyle, buildThemeSurfaceStyle } from '../utils/theme';
 
@@ -48,6 +49,7 @@ export function Dashboard({
     userType === 'admin' ? 'admin-solicitudes' : 'inicio'
   );
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [selectedPacienteId, setSelectedPacienteId] = useState<number | undefined>(undefined);
   const [fechaSugeridaAgendar, setFechaSugeridaAgendar] = useState('');
   const [psicologoSugeridoAgendar, setPsicologoSugeridoAgendar] = useState('');
@@ -220,16 +222,30 @@ export function Dashboard({
                 </button>
               )}
               <div className="min-w-0">
-                <h2 className="text-base sm:text-lg" style={{ color: 'var(--theme-text)' }}>PsicoAgenda</h2>
+                <h2 className="text-base sm:text-lg font-semibold tracking-tight" style={{ color: 'var(--theme-text)' }}>PsicoAgenda</h2>
               </div>
             </div>
-            <NotificationCenter
-              userType={userType}
-              userName={userName}
-              userPhoto={userPhoto}
-              onLogout={onLogout}
-              onGoToProfile={() => handleNavigate('perfil')}
-            />
+            <div className="flex items-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                onClick={() => setCommandOpen(true)}
+                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800/80 text-slate-300 text-xs transition-colors"
+                aria-label="Abrir navegación rápida"
+              >
+                <Search className="w-3.5 h-3.5 text-teal-400" />
+                <span>Ir a sección...</span>
+                <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono text-[10px]">
+                  Ctrl K
+                </kbd>
+              </button>
+              <NotificationCenter
+                userType={userType}
+                userName={userName}
+                userPhoto={userPhoto}
+                onLogout={onLogout}
+                onGoToProfile={() => handleNavigate('perfil')}
+              />
+            </div>
           </div>
         </div>
 
@@ -272,6 +288,12 @@ export function Dashboard({
             </ErrorBoundary>
           </div>
         </div>
+        <CommandPalette
+          open={commandOpen}
+          onOpenChange={setCommandOpen}
+          userType={userType}
+          onNavigate={handleNavigate}
+        />
       </main>
     </div>
   );

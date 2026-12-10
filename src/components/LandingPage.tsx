@@ -1,8 +1,26 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
+import {
+  ArrowRight,
+  Bell,
+  CalendarDays,
+  CheckCircle2,
+  Clock,
+  FileText,
+  Lock,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Video,
+} from "lucide-react";
 import "../styles/landing.css";
 
+type PreviewTab = "agenda" | "zoom" | "historial";
+
 export default function LandingPage() {
+  const [previewTab, setPreviewTab] = useState<PreviewTab>("agenda");
+
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>(".landing-reveal"));
 
@@ -20,7 +38,7 @@ export default function LandingPage() {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
     );
 
     elements.forEach((element) => observer.observe(element));
@@ -28,34 +46,71 @@ export default function LandingPage() {
     return () => observer.disconnect();
   }, []);
 
+  const features = [
+    {
+      icon: CalendarDays,
+      title: "Agenda y programación",
+      text: "Citas ordenadas, reprogramaciones simples y disponibilidad clara por horario.",
+    },
+    {
+      icon: Video,
+      title: "Sesiones virtuales con Zoom",
+      text: "Generación automática de enlaces de videollamada al confirmar citas en línea.",
+    },
+    {
+      icon: FileText,
+      title: "Historial clínico confidencial",
+      text: "Bitácora estructurada por paciente con diagnóstico, tratamiento y notas privadas.",
+    },
+    {
+      icon: Bell,
+      title: "Notificaciones oportunas",
+      text: "Avisos en tiempo real para confirmaciones, reagendamientos y recordatorios.",
+    },
+    {
+      icon: TrendingUp,
+      title: "Reportes y seguimiento",
+      text: "Indicadores de asistencia, horas de terapia y exportación en PDF o Excel.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Control por roles",
+      text: "Espacios dedicados para psicólogos, pacientes y administración de clínica.",
+    },
+  ];
+
   return (
     <div className="landing-root">
       <div className="landing-bg" aria-hidden="true">
         <div className="landing-orb landing-orb--one" />
         <div className="landing-orb landing-orb--two" />
-        <div className="landing-orb landing-orb--three" />
+        <div className="landing-grid-pattern" />
       </div>
 
-      <header className="landing-nav landing-reveal" style={{ "--delay": "0.05s" } as CSSProperties}>
-        <div className="landing-brand">
-          <div className="landing-brand-row">
-            <img className="landing-logo-mark" src="/favicon.png" alt="Logo de PsicoAgenda" />
+      <header className="landing-nav">
+        <a className="landing-brand" href="#">
+          <img className="landing-logo-mark" src="/favicon.png" alt="Logo de PsicoAgenda" />
+          <div className="landing-brand-text">
             <span className="landing-logo">PsicoAgenda</span>
+            <span className="landing-tagline">Gestión clínica con calidez y orden</span>
           </div>
-          <span className="landing-tagline">Gestión clínica con calidez y orden</span>
-        </div>
-        <nav className="landing-nav-actions">
+        </a>
+        <nav className="landing-nav-actions" aria-label="Navegación principal">
           <a className="landing-link" href="#funcionalidades">
             Funcionalidades
           </a>
           <a className="landing-link" href="#para-quien">
             Para quién
           </a>
+          <a className="landing-link" href="#seguridad">
+            Seguridad
+          </a>
           <a className="landing-link" href="#faq">
             FAQ
           </a>
-          <a className="landing-link landing-link--ghost" href="/app">
+          <a className="landing-nav-cta" href="/app">
             Entrar
+            <ArrowRight size={15} />
           </a>
         </nav>
       </header>
@@ -63,143 +118,247 @@ export default function LandingPage() {
       <main>
         <section className="landing-hero">
           <div className="landing-hero-text">
-            <div className="landing-hero-logo landing-reveal" style={{ "--delay": "0.08s" } as CSSProperties}>
-              <img src="/favicon.png" alt="Logo de PsicoAgenda" />
-              <span>PsicoAgenda</span>
-            </div>
-            <p className="landing-eyebrow landing-reveal" style={{ "--delay": "0.12s" } as CSSProperties}>
-              PsicoAgenda para psicólogos y clínicas
-            </p>
-            <h1 className="landing-title landing-reveal" style={{ "--delay": "0.18s" } as CSSProperties}>
+            <h1 className="landing-title landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
               Agenda clínica inteligente, diseñada para tu forma de trabajar
             </h1>
-            <p className="landing-subtitle landing-reveal" style={{ "--delay": "0.24s" } as CSSProperties}>
-              Organiza citas presenciales y virtuales, automatiza recordatorios y mantén el historial clínico al día,
-              sin perder el toque humano.
+            <p className="landing-subtitle landing-reveal" style={{ "--delay": "0.14s" } as CSSProperties}>
+              Organiza citas presenciales y en línea, gestiona expedientes confidenciales y da seguimiento continuo a
+              cada paciente desde un solo espacio diseñado para la práctica psicológica.
             </p>
-            <div className="landing-cta-row landing-reveal" style={{ "--delay": "0.3s" } as CSSProperties}>
+            <div className="landing-cta-row landing-reveal" style={{ "--delay": "0.22s" } as CSSProperties}>
               <a className="landing-button" href="/app">
                 Entrar a la plataforma
+                <ArrowRight size={17} />
               </a>
               <a className="landing-button landing-button--ghost" href="#funcionalidades">
-                Ver funcionalidades
+                Explorar funcionalidades
               </a>
             </div>
-            <p className="landing-microcopy landing-reveal" style={{ "--delay": "0.36s" } as CSSProperties}>
-              Acceso inmediato para psicólogos, pacientes y administración.
-            </p>
+            <div className="landing-trust-strip landing-reveal" style={{ "--delay": "0.3s" } as CSSProperties}>
+              <span>
+                <CheckCircle2 size={15} />
+                Presencial y Zoom integrado
+              </span>
+              <span>
+                <Lock size={15} />
+                Expedientes por rol
+              </span>
+              <span>
+                <Clock size={15} />
+                Disponibilidad en tiempo real
+              </span>
+            </div>
           </div>
-          <div className="landing-benefits landing-reveal" style={{ "--delay": "0.22s" } as CSSProperties}>
-            <div className="landing-benefits-header">
-              <span className="landing-pill">Beneficios clave</span>
-              <span>Lo esencial en un solo lugar</span>
+
+          <div className="landing-preview-shell landing-reveal" style={{ "--delay": "0.18s" } as CSSProperties}>
+            <div className="landing-preview-topbar">
+              <div className="landing-preview-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <div className="landing-preview-tabs" role="tablist" aria-label="Vista previa de PsicoAgenda">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={previewTab === "agenda"}
+                  className={previewTab === "agenda" ? "is-active" : ""}
+                  onClick={() => setPreviewTab("agenda")}
+                >
+                  Agenda de hoy
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={previewTab === "zoom"}
+                  className={previewTab === "zoom" ? "is-active" : ""}
+                  onClick={() => setPreviewTab("zoom")}
+                >
+                  Sesión Zoom
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={previewTab === "historial"}
+                  className={previewTab === "historial" ? "is-active" : ""}
+                  onClick={() => setPreviewTab("historial")}
+                >
+                  Bitácora
+                </button>
+              </div>
             </div>
-            <div className="landing-benefits-body">
-              <article className="landing-benefit">
-                <h3>Agenda sin fricción</h3>
-                <p>Programación clara, reprogramaciones simples y control total del día.</p>
-              </article>
-              <article className="landing-benefit landing-benefit--accent">
-                <h3>Sesiones virtuales con Zoom</h3>
-                <p>Genera enlaces de reunión automáticamente al agendar citas en línea.</p>
-              </article>
-              <article className="landing-benefit">
-                <h3>Historial clínico seguro</h3>
-                <p>Acceso rápido a notas, sesiones y seguimiento confidencial del paciente.</p>
-              </article>
-            </div>
-            <div className="landing-benefits-footer">
-              <span>Atención ordenada</span>
-              <span>Más tiempo para escuchar</span>
+
+            {previewTab === "agenda" && (
+              <div className="landing-preview-body">
+                <div className="landing-preview-header">
+                  <div>
+                    <p className="landing-preview-kicker">Jornada clínica</p>
+                    <h3>Martes · 4 sesiones programadas</h3>
+                  </div>
+                  <span className="landing-status-pill">Al día</span>
+                </div>
+
+                <div className="landing-timeline">
+                  <div className="landing-timeline-item is-highlighted">
+                    <span className="landing-time tabular-nums">10:00</span>
+                    <div className="landing-timeline-content">
+                      <strong>Andrea López · Terapia individual</strong>
+                      <span>En línea · Enlace Zoom listo</span>
+                    </div>
+                    <span className="landing-badge landing-badge--teal">Próxima</span>
+                  </div>
+                  <div className="landing-timeline-item">
+                    <span className="landing-time tabular-nums">11:30</span>
+                    <div className="landing-timeline-content">
+                      <strong>Carlos Méndez · Seguimiento semanal</strong>
+                      <span>Presencial · Consultorio 204</span>
+                    </div>
+                    <span className="landing-badge">Confirmada</span>
+                  </div>
+                  <div className="landing-timeline-item">
+                    <span className="landing-time tabular-nums">16:00</span>
+                    <div className="landing-timeline-content">
+                      <strong>Mariana Silva · Primera valoración</strong>
+                      <span>En línea · Recordatorio enviado</span>
+                    </div>
+                    <span className="landing-badge">Confirmada</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {previewTab === "zoom" && (
+              <div className="landing-preview-body">
+                <div className="landing-preview-header">
+                  <div>
+                    <p className="landing-preview-kicker">Integración nativa</p>
+                    <h3>Sala virtual creada automáticamente</h3>
+                  </div>
+                  <span className="landing-status-pill">Zoom activo</span>
+                </div>
+
+                <div className="landing-zoom-card">
+                  <div className="landing-zoom-row">
+                    <div className="landing-zoom-icon">
+                      <Video size={20} />
+                    </div>
+                    <div>
+                      <strong>Sesión en línea · 60 min</strong>
+                      <p>Acceso directo para terapeuta y paciente sin copiar enlaces manuales.</p>
+                    </div>
+                  </div>
+                  <div className="landing-zoom-meta">
+                    <span>Estado: Sala lista</span>
+                    <span>Duración fija: 60 min</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {previewTab === "historial" && (
+              <div className="landing-preview-body">
+                <div className="landing-preview-header">
+                  <div>
+                    <p className="landing-preview-kicker">Expediente clínico</p>
+                    <h3>Notas protegidas por paciente</h3>
+                  </div>
+                  <span className="landing-status-pill">Confidencial</span>
+                </div>
+
+                <div className="landing-note-card">
+                  <div className="landing-note-meta">
+                    <strong>Diagnóstico:</strong> Manejo de estrés laboral
+                  </div>
+                  <p>
+                    Avance sostenido en higiene del sueño y pausas activas. Se mantiene seguimiento semanal con
+                    ejercicios de registro emocional.
+                  </p>
+                  <div className="landing-note-tags">
+                    <span>Sesión #6</span>
+                    <span>Solo visible para el especialista</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="landing-preview-footer">
+              <span>
+                <Users size={14} />
+                Psicólogos · Pacientes · Administración
+              </span>
+              <span className="tabular-nums">100% web</span>
             </div>
           </div>
         </section>
 
-        <section className="landing-section landing-problem landing-reveal" style={{ "--delay": "0.08s" } as CSSProperties}>
+        <section className="landing-section landing-problem landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
           <div>
-            <h2 className="landing-section-title">Menos tareas manuales. Más tiempo para tus pacientes.</h2>
+            <h2 className="landing-section-title">Menos tareas administrativas. Más presencia en cada consulta.</h2>
             <p className="landing-section-text">
-              PsicoAgenda te ayuda a mantener el control de tu agenda y del historial clínico sin dispersarte entre
-              mensajes, hojas de cálculo y recordatorios manuales.
+              Centraliza horarios, sesiones virtuales y bitácora clínica sin dispersarte entre chats, hojas de cálculo y
+              recordatorios manuales.
             </p>
           </div>
           <ul className="landing-list">
-            <li>Confirmaciones organizadas, sin mensajes perdidos.</li>
-            <li>Historial clínico estructurado y listo para cada sesión.</li>
-            <li>Disponibilidad clara para tomar mejores decisiones.</li>
+            <li>Confirmaciones y reagendamientos claros en un mismo flujo.</li>
+            <li>Historial clínico estructurado y listo antes de cada sesión.</li>
+            <li>Reportes de citas y horas de terapia listos para exportar.</li>
           </ul>
         </section>
 
         <section id="funcionalidades" className="landing-section">
-          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.08s" } as CSSProperties}>
+          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
             <h2 className="landing-section-title">Todo lo que necesitas para tu práctica</h2>
-            <p className="landing-section-text">Funcionalidades pensadas para el ritmo real de una consulta psicológica.</p>
+            <p className="landing-section-text">
+              Herramientas pensadas para el ritmo real de una consulta psicológica moderna.
+            </p>
           </div>
           <div className="landing-grid">
-            {[
-              {
-                title: "Agenda y programación",
-                text: "Citas ordenadas, reprogramaciones fáciles y disponibilidad clara.",
-              },
-              {
-                title: "Notificaciones automáticas",
-                text: "Recordatorios que reducen ausencias y mejoran la puntualidad.",
-              },
-              {
-                title: "Historial clínico",
-                text: "Registro seguro y estructurado por paciente.",
-              },
-              {
-                title: "Reportes y seguimiento",
-                text: "Indicadores claros para decidir mejor y crecer.",
-              },
-              {
-                title: "Integraciones virtuales",
-                text: "Sesiones en línea con flujo sencillo y centralizado.",
-              },
-              {
-                title: "Experiencia confiable",
-                text: "Una interfaz clara que se siente familiar desde el primer día.",
-              },
-            ].map((item, index) => (
-              <article
-                className="landing-card landing-reveal"
-                style={{ "--delay": `${0.08 + index * 0.05}s` } as CSSProperties}
-                key={item.title}
-              >
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
+            {features.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <article
+                  className="landing-card landing-reveal"
+                  style={{ "--delay": `${0.06 + index * 0.04}s` } as CSSProperties}
+                  key={item.title}
+                >
+                  <div className="landing-card-icon">
+                    <Icon size={20} />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              );
+            })}
           </div>
         </section>
 
         <section id="para-quien" className="landing-section landing-split">
-          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.08s" } as CSSProperties}>
-            <h2 className="landing-section-title">Diseñado para tu forma de trabajar</h2>
+          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
+            <h2 className="landing-section-title">Diseñado para cada perfil de tu consultorio</h2>
             <p className="landing-section-text">
-              Ya seas independiente, parte de una clínica o responsable de administración, PsicoAgenda se adapta a tu
-              flujo.
+              Ya trabajes de forma independiente o coordines un equipo clínico, cada rol tiene las herramientas exactas
+              que necesita.
             </p>
           </div>
           <div className="landing-split-grid">
             {[
               {
                 title: "Psicólogos independientes",
-                text: "Organiza pacientes, registra avances y reduce tareas administrativas.",
+                text: "Controla tu disponibilidad, lleva bitácoras clínicas y consulta métricas de tus sesiones.",
               },
               {
-                title: "Clínicas",
-                text: "Coordina profesionales, visibilidad compartida y seguimiento consistente.",
+                title: "Clínicas y equipos",
+                text: "Aprueba altas de especialistas, coordina agendas y mantén un estándar ordenado de atención.",
               },
               {
-                title: "Administración",
-                text: "Reportes claros, control de agendas y flujo ordenado de pacientes.",
+                title: "Pacientes",
+                text: "Solicita o reagenda citas según disponibilidad real y accede a tus sesiones virtuales en un clic.",
               },
             ].map((item, index) => (
               <article
                 className="landing-panel landing-reveal"
-                style={{ "--delay": `${0.1 + index * 0.07}s` } as CSSProperties}
+                style={{ "--delay": `${0.08 + index * 0.06}s` } as CSSProperties}
                 key={item.title}
               >
                 <h3>{item.title}</h3>
@@ -210,50 +369,53 @@ export default function LandingPage() {
         </section>
 
         <section id="seguridad" className="landing-section landing-trust">
-          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.08s" } as CSSProperties}>
+          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
             <h2 className="landing-section-title">Seguridad y confianza en cada sesión</h2>
             <p className="landing-section-text">
-              La información clínica se mantiene protegida con procesos claros y un entorno pensado para la confianza.
+              La información clínica se resguarda con permisos diferenciados y sesiones autenticadas.
             </p>
           </div>
           <div className="landing-trust-grid">
-            <div className="landing-metrics landing-reveal" style={{ "--delay": "0.14s" } as CSSProperties}>
+            <div className="landing-metrics landing-reveal" style={{ "--delay": "0.1s" } as CSSProperties}>
               <div>
-                <h3>Transparencia en el manejo de datos</h3>
-                <p>Protocolos definidos y comunicación clara para pacientes y profesionales.</p>
+                <h3>Privacidad clínica</h3>
+                <p>Notas confidenciales separadas por especialista y paciente.</p>
               </div>
               <div>
-                <h3>Acceso seguro</h3>
-                <p>Protección de sesiones y control de permisos por rol.</p>
+                <h3>Acceso controlado por rol</h3>
+                <p>Rutas y vistas diferenciadas para administración, especialistas y pacientes.</p>
               </div>
               <div>
-                <h3>Respaldo continuo</h3>
-                <p>Tu información se mantiene disponible y organizada cuando la necesitas.</p>
+                <h3>Disponibilidad continua</h3>
+                <p>Tu agenda y expedientes accesibles desde escritorio, tablet o móvil.</p>
               </div>
             </div>
-            <div className="landing-trust-card landing-reveal" style={{ "--delay": "0.22s" } as CSSProperties}>
+            <div className="landing-trust-card landing-reveal" style={{ "--delay": "0.16s" } as CSSProperties}>
+              <Sparkles size={20} className="landing-quote-icon" />
               <p className="landing-quote">
-                &ldquo;Ahora tengo agenda e historial en un solo lugar. El seguimiento de mis pacientes es mucho más claro.&rdquo;
+                &ldquo;Tener la agenda, las sesiones en línea y la bitácora clínica en el mismo lugar redujo el trabajo
+                administrativo y me dio claridad en cada seguimiento.&rdquo;
               </p>
-              <p className="landing-quote-author">Psicóloga clínica</p>
+              <p className="landing-quote-author">Especialista en Psicología Clínica</p>
               <div className="landing-trust-badges">
                 <span>Privacidad</span>
                 <span>Calidez</span>
-                <span>Orden</span>
+                <span>Orden clínico</span>
               </div>
             </div>
           </div>
         </section>
 
         <section className="landing-section landing-cta">
-          <div className="landing-cta-inner landing-reveal" style={{ "--delay": "0.08s" } as CSSProperties}>
+          <div className="landing-cta-inner landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
             <div>
-              <h2>¿Listo para mejorar tu gestión diaria?</h2>
-              <p>Explora la plataforma o contáctanos para resolver tus dudas sobre PsicoAgenda.</p>
+              <h2>¿Listo para ordenar tu práctica clínica?</h2>
+              <p>Accede a la plataforma y comienza a gestionar tu agenda y expedientes hoy mismo.</p>
             </div>
             <div className="landing-cta-actions">
               <a className="landing-button" href="/app">
                 Entrar a la plataforma
+                <ArrowRight size={17} />
               </a>
               <a
                 className="landing-button landing-button--ghost"
@@ -266,7 +428,7 @@ export default function LandingPage() {
         </section>
 
         <section id="faq" className="landing-section landing-faq">
-          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.08s" } as CSSProperties}>
+          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
             <h2 className="landing-section-title">Preguntas frecuentes</h2>
             <p className="landing-section-text">Lo esencial antes de empezar.</p>
           </div>
@@ -274,24 +436,24 @@ export default function LandingPage() {
             {[
               {
                 q: "¿Qué necesito para empezar?",
-                a: "Solo acceso a internet y tus datos básicos para comenzar a organizar tu agenda y pacientes.",
+                a: "Solo conexión a internet y tu cuenta activa para comenzar a configurar horarios y citas.",
               },
               {
-                q: "¿Puedo migrar mis pacientes?",
-                a: "Aún no contamos con migración automática. Por ahora el alta es manual y te ayudamos a organizar los datos clave.",
+                q: "¿Soporta sesiones presenciales y en línea?",
+                a: "Sí. Puedes alternar ambas modalidades y generar reuniones de Zoom automáticamente para citas en línea.",
               },
               {
                 q: "¿Funciona en móvil?",
-                a: "Sí, está optimizado para escritorio, tablet y móvil.",
+                a: "Sí, la interfaz se adapta a escritorio, tablet y teléfono móvil.",
               },
               {
-                q: "¿Hay soporte?",
-                a: "Nuestro equipo responde por correo en menos de 24 horas hábiles.",
+                q: "¿Cómo se aprueban nuevas cuentas de psicólogos?",
+                a: "El registro de especialistas pasa por una bandeja de validación administrativa con cédula profesional.",
               },
             ].map((item, index) => (
               <article
                 className="landing-faq-item landing-reveal"
-                style={{ "--delay": `${0.1 + index * 0.06}s` } as CSSProperties}
+                style={{ "--delay": `${0.08 + index * 0.05}s` } as CSSProperties}
                 key={item.q}
               >
                 <h3>{item.q}</h3>
@@ -302,7 +464,7 @@ export default function LandingPage() {
         </section>
 
         <section className="landing-section landing-logo-showcase">
-          <div className="landing-logo-wrap landing-reveal" style={{ "--delay": "0.08s" } as CSSProperties}>
+          <div className="landing-logo-wrap landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
             <img src="/favicon.png" alt="PsicoAgenda" />
             <p>Gestión clínica con calidez y orden.</p>
           </div>

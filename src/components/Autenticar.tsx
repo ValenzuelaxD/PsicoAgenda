@@ -349,7 +349,10 @@ export function Autenticar({ onLogin }: AutenticarProps) {
 
         <div style={{ opacity: 1 }}>
           <Card className="shadow-xl border-slate-700 bg-slate-800/90 backdrop-blur-sm">
-            <CardHeader className="space-y-1.5 pb-5 bg-gradient-to-r from-teal-900/50 to-violet-900/50 rounded-t-xl">
+            <CardHeader
+              className="space-y-1.5 bg-gradient-to-r from-teal-900/45 via-slate-900/60 to-sky-900/45 rounded-t-xl border-b border-slate-700/60"
+              style={{ paddingBottom: '1.25rem' }}
+            >
               <CardTitle className="text-slate-100">Autenticar</CardTitle>
               <CardDescription className="text-slate-300">
                 Accede a tu cuenta como psicólogo o paciente

@@ -7,15 +7,15 @@ interface LoadingSplashProps {
 export function LoadingSplash({ message = 'Cargando...' }: LoadingSplashProps) {
   return (
     <div
-      className="fixed inset-0 z-50 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex flex-col items-center justify-center"
+      className="fixed inset-0 z-50 bg-gradient-to-br from-slate-950 via-[#0a1628] to-slate-950 flex flex-col items-center justify-center"
       role="status"
       aria-live="polite"
     >
-      <div className="mb-8">
+      <div className="mb-6">
         <img
           src={logo}
           alt="PsicoAgenda"
-          className="h-28 w-28 rounded-2xl object-cover border border-slate-700/80 shadow-2xl"
+          className="h-28 w-auto"
           style={{ animation: 'pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite' }}
         />
       </div>
