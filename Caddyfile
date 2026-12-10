@@ -1,7 +1,4 @@
-# Para demo por IP usa :80.
-# Cuando conectes el dominio, reemplaza ":80" por:
-# psicoagenda.online, www.psicoagenda.online
-:80 {
+psicoagenda.online, www.psicoagenda.online {
 	encode gzip zstd
 
 	handle /api/* {
