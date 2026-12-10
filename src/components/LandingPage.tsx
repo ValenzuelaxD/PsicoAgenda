@@ -9,7 +9,6 @@ import {
   FileText,
   Lock,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
   Users,
   Video,
@@ -81,12 +80,6 @@ export default function LandingPage() {
 
   return (
     <div className="landing-root">
-      <div className="landing-bg" aria-hidden="true">
-        <div className="landing-orb landing-orb--one" />
-        <div className="landing-orb landing-orb--two" />
-        <div className="landing-grid-pattern" />
-      </div>
-
       <header className="landing-nav">
         <a className="landing-brand" href="#">
           <img className="landing-logo-mark" src="/favicon.png" alt="Logo de PsicoAgenda" />
@@ -118,23 +111,23 @@ export default function LandingPage() {
       <main>
         <section className="landing-hero">
           <div className="landing-hero-text">
-            <h1 className="landing-title landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
+            <h1 className="landing-title landing-reveal" style={{ "--delay": "0.04s" } as CSSProperties}>
               Agenda clínica inteligente, diseñada para tu forma de trabajar
             </h1>
-            <p className="landing-subtitle landing-reveal" style={{ "--delay": "0.14s" } as CSSProperties}>
+            <p className="landing-subtitle landing-reveal" style={{ "--delay": "0.1s" } as CSSProperties}>
               Organiza citas presenciales y en línea, gestiona expedientes confidenciales y da seguimiento continuo a
-              cada paciente desde un solo espacio diseñado para la práctica psicológica.
+              cada paciente desde un solo espacio pensado para la práctica psicológica.
             </p>
-            <div className="landing-cta-row landing-reveal" style={{ "--delay": "0.22s" } as CSSProperties}>
+            <div className="landing-cta-row landing-reveal" style={{ "--delay": "0.16s" } as CSSProperties}>
               <a className="landing-button" href="/app">
                 Entrar a la plataforma
-                <ArrowRight size={17} />
+                <ArrowRight size={16} />
               </a>
               <a className="landing-button landing-button--ghost" href="#funcionalidades">
-                Explorar funcionalidades
+                Ver funcionalidades
               </a>
             </div>
-            <div className="landing-trust-strip landing-reveal" style={{ "--delay": "0.3s" } as CSSProperties}>
+            <div className="landing-trust-strip landing-reveal" style={{ "--delay": "0.22s" } as CSSProperties}>
               <span>
                 <CheckCircle2 size={15} />
                 Presencial y Zoom integrado
@@ -150,13 +143,9 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="landing-preview-shell landing-reveal" style={{ "--delay": "0.18s" } as CSSProperties}>
+          <div className="landing-preview-shell landing-reveal" style={{ "--delay": "0.12s" } as CSSProperties}>
             <div className="landing-preview-topbar">
-              <div className="landing-preview-dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
+              <span className="landing-preview-label">Panel de consulta</span>
               <div className="landing-preview-tabs" role="tablist" aria-label="Vista previa de PsicoAgenda">
                 <button
                   type="button"
@@ -165,7 +154,7 @@ export default function LandingPage() {
                   className={previewTab === "agenda" ? "is-active" : ""}
                   onClick={() => setPreviewTab("agenda")}
                 >
-                  Agenda de hoy
+                  Agenda
                 </button>
                 <button
                   type="button"
@@ -174,7 +163,7 @@ export default function LandingPage() {
                   className={previewTab === "zoom" ? "is-active" : ""}
                   onClick={() => setPreviewTab("zoom")}
                 >
-                  Sesión Zoom
+                  Zoom
                 </button>
                 <button
                   type="button"
@@ -192,10 +181,10 @@ export default function LandingPage() {
               <div className="landing-preview-body">
                 <div className="landing-preview-header">
                   <div>
-                    <p className="landing-preview-kicker">Jornada clínica</p>
                     <h3>Martes · 4 sesiones programadas</h3>
+                    <p className="landing-preview-sub">Consultorio 204 y sesiones en línea</p>
                   </div>
-                  <span className="landing-status-pill">Al día</span>
+                  <span className="landing-status-tag">Al día</span>
                 </div>
 
                 <div className="landing-timeline">
@@ -205,7 +194,7 @@ export default function LandingPage() {
                       <strong>Andrea López · Terapia individual</strong>
                       <span>En línea · Enlace Zoom listo</span>
                     </div>
-                    <span className="landing-badge landing-badge--teal">Próxima</span>
+                    <span className="landing-badge landing-badge--accent">Próxima</span>
                   </div>
                   <div className="landing-timeline-item">
                     <span className="landing-time tabular-nums">11:30</span>
@@ -231,16 +220,16 @@ export default function LandingPage() {
               <div className="landing-preview-body">
                 <div className="landing-preview-header">
                   <div>
-                    <p className="landing-preview-kicker">Integración nativa</p>
                     <h3>Sala virtual creada automáticamente</h3>
+                    <p className="landing-preview-sub">Integración directa con Zoom</p>
                   </div>
-                  <span className="landing-status-pill">Zoom activo</span>
+                  <span className="landing-status-tag">Activo</span>
                 </div>
 
                 <div className="landing-zoom-card">
                   <div className="landing-zoom-row">
                     <div className="landing-zoom-icon">
-                      <Video size={20} />
+                      <Video size={18} />
                     </div>
                     <div>
                       <strong>Sesión en línea · 60 min</strong>
@@ -259,10 +248,10 @@ export default function LandingPage() {
               <div className="landing-preview-body">
                 <div className="landing-preview-header">
                   <div>
-                    <p className="landing-preview-kicker">Expediente clínico</p>
                     <h3>Notas protegidas por paciente</h3>
+                    <p className="landing-preview-sub">Expediente clínico estructurado</p>
                   </div>
-                  <span className="landing-status-pill">Confidencial</span>
+                  <span className="landing-status-tag">Confidencial</span>
                 </div>
 
                 <div className="landing-note-card">
@@ -275,7 +264,7 @@ export default function LandingPage() {
                   </p>
                   <div className="landing-note-tags">
                     <span>Sesión #6</span>
-                    <span>Solo visible para el especialista</span>
+                    <span>Visible solo para el especialista</span>
                   </div>
                 </div>
               </div>
@@ -286,12 +275,12 @@ export default function LandingPage() {
                 <Users size={14} />
                 Psicólogos · Pacientes · Administración
               </span>
-              <span className="tabular-nums">100% web</span>
+              <span className="tabular-nums">Acceso web</span>
             </div>
           </div>
         </section>
 
-        <section className="landing-section landing-problem landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
+        <section className="landing-section landing-problem landing-reveal" style={{ "--delay": "0.05s" } as CSSProperties}>
           <div>
             <h2 className="landing-section-title">Menos tareas administrativas. Más presencia en cada consulta.</h2>
             <p className="landing-section-text">
@@ -307,10 +296,10 @@ export default function LandingPage() {
         </section>
 
         <section id="funcionalidades" className="landing-section">
-          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
+          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.05s" } as CSSProperties}>
             <h2 className="landing-section-title">Todo lo que necesitas para tu práctica</h2>
             <p className="landing-section-text">
-              Herramientas pensadas para el ritmo real de una consulta psicológica moderna.
+              Herramientas pensadas para el ritmo real de una consulta psicológica.
             </p>
           </div>
           <div className="landing-grid">
@@ -319,11 +308,11 @@ export default function LandingPage() {
               return (
                 <article
                   className="landing-card landing-reveal"
-                  style={{ "--delay": `${0.06 + index * 0.04}s` } as CSSProperties}
+                  style={{ "--delay": `${0.05 + index * 0.04}s` } as CSSProperties}
                   key={item.title}
                 >
                   <div className="landing-card-icon">
-                    <Icon size={20} />
+                    <Icon size={18} />
                   </div>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
@@ -334,7 +323,7 @@ export default function LandingPage() {
         </section>
 
         <section id="para-quien" className="landing-section landing-split">
-          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
+          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.05s" } as CSSProperties}>
             <h2 className="landing-section-title">Diseñado para cada perfil de tu consultorio</h2>
             <p className="landing-section-text">
               Ya trabajes de forma independiente o coordines un equipo clínico, cada rol tiene las herramientas exactas
@@ -358,7 +347,7 @@ export default function LandingPage() {
             ].map((item, index) => (
               <article
                 className="landing-panel landing-reveal"
-                style={{ "--delay": `${0.08 + index * 0.06}s` } as CSSProperties}
+                style={{ "--delay": `${0.06 + index * 0.05}s` } as CSSProperties}
                 key={item.title}
               >
                 <h3>{item.title}</h3>
@@ -369,14 +358,14 @@ export default function LandingPage() {
         </section>
 
         <section id="seguridad" className="landing-section landing-trust">
-          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
+          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.05s" } as CSSProperties}>
             <h2 className="landing-section-title">Seguridad y confianza en cada sesión</h2>
             <p className="landing-section-text">
               La información clínica se resguarda con permisos diferenciados y sesiones autenticadas.
             </p>
           </div>
           <div className="landing-trust-grid">
-            <div className="landing-metrics landing-reveal" style={{ "--delay": "0.1s" } as CSSProperties}>
+            <div className="landing-metrics landing-reveal" style={{ "--delay": "0.08s" } as CSSProperties}>
               <div>
                 <h3>Privacidad clínica</h3>
                 <p>Notas confidenciales separadas por especialista y paciente.</p>
@@ -390,8 +379,7 @@ export default function LandingPage() {
                 <p>Tu agenda y expedientes accesibles desde escritorio, tablet o móvil.</p>
               </div>
             </div>
-            <div className="landing-trust-card landing-reveal" style={{ "--delay": "0.16s" } as CSSProperties}>
-              <Sparkles size={20} className="landing-quote-icon" />
+            <div className="landing-trust-card landing-reveal" style={{ "--delay": "0.12s" } as CSSProperties}>
               <p className="landing-quote">
                 &ldquo;Tener la agenda, las sesiones en línea y la bitácora clínica en el mismo lugar redujo el trabajo
                 administrativo y me dio claridad en cada seguimiento.&rdquo;
@@ -407,7 +395,7 @@ export default function LandingPage() {
         </section>
 
         <section className="landing-section landing-cta">
-          <div className="landing-cta-inner landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
+          <div className="landing-cta-inner landing-reveal" style={{ "--delay": "0.05s" } as CSSProperties}>
             <div>
               <h2>¿Listo para ordenar tu práctica clínica?</h2>
               <p>Accede a la plataforma y comienza a gestionar tu agenda y expedientes hoy mismo.</p>
@@ -415,7 +403,7 @@ export default function LandingPage() {
             <div className="landing-cta-actions">
               <a className="landing-button" href="/app">
                 Entrar a la plataforma
-                <ArrowRight size={17} />
+                <ArrowRight size={16} />
               </a>
               <a
                 className="landing-button landing-button--ghost"
@@ -428,7 +416,7 @@ export default function LandingPage() {
         </section>
 
         <section id="faq" className="landing-section landing-faq">
-          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
+          <div className="landing-section-header landing-reveal" style={{ "--delay": "0.05s" } as CSSProperties}>
             <h2 className="landing-section-title">Preguntas frecuentes</h2>
             <p className="landing-section-text">Lo esencial antes de empezar.</p>
           </div>
@@ -453,7 +441,7 @@ export default function LandingPage() {
             ].map((item, index) => (
               <article
                 className="landing-faq-item landing-reveal"
-                style={{ "--delay": `${0.08 + index * 0.05}s` } as CSSProperties}
+                style={{ "--delay": `${0.06 + index * 0.04}s` } as CSSProperties}
                 key={item.q}
               >
                 <h3>{item.q}</h3>
@@ -464,7 +452,7 @@ export default function LandingPage() {
         </section>
 
         <section className="landing-section landing-logo-showcase">
-          <div className="landing-logo-wrap landing-reveal" style={{ "--delay": "0.06s" } as CSSProperties}>
+          <div className="landing-logo-wrap landing-reveal" style={{ "--delay": "0.05s" } as CSSProperties}>
             <img src="/favicon.png" alt="PsicoAgenda" />
             <p>Gestión clínica con calidez y orden.</p>
           </div>

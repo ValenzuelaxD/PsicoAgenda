@@ -104,7 +104,7 @@ export function CommandPalette({ open, onOpenChange, userType, onNavigate }: Com
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/75 backdrop-blur-sm px-4"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/80 px-4"
       style={{ paddingTop: '12vh' }}
       onClick={() => onOpenChange(false)}
       role="dialog"
@@ -112,7 +112,7 @@ export function CommandPalette({ open, onOpenChange, userType, onNavigate }: Com
       aria-label="Navegación rápida"
     >
       <div
-        className="w-full max-w-lg rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl overflow-hidden"
+        className="w-full max-w-lg rounded-lg border border-slate-700 bg-slate-900 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-700/80">
