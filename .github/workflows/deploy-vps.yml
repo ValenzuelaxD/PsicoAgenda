@@ -69,6 +69,6 @@ jobs:
             docker compose up -d --build
             docker compose restart web
             sleep 3
-            docker compose exec -T api node -e "fetch('http://127.0.0.1:3001/test-db').then(r => process.exit(r.ok ? 0 : 1))"
+            docker compose exec -T api node -e "fetch(\"http://127.0.0.1:3001/test-db\").then(r => process.exit(r.ok ? 0 : 1))"
             echo "Deploy and API healthcheck OK"
           '
