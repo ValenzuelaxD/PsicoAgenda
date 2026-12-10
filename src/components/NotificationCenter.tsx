@@ -522,14 +522,22 @@ export function NotificationCenter({ userType, userName, userPhoto, onLogout, on
                         <HoverCard>
                           <HoverCardTrigger asChild>
                             <Card
-                              className={`bg-slate-700/50 border-slate-600 hover:bg-slate-700 transition-all cursor-pointer border-l-4 ${
-                                !notificacion.leida ? 'border-l-teal-500 shadow-[0_0_0_1px_rgba(20,184,166,0.18)]' : 'border-l-slate-500'
+                              className={`bg-slate-700/50 hover:bg-slate-700 transition-all cursor-pointer ${
+                                !notificacion.leida
+                                  ? 'border-teal-500/50 ring-1 ring-teal-500/20'
+                                  : 'border-slate-600/80'
                               }`}
                             >
                               <CardContent className="p-4">
                                 <div className="flex gap-3">
-                                  <div className="flex-shrink-0">
+                                  <div className="flex-shrink-0 relative">
                                     {getIcono(notificacion.tipo)}
+                                    {!notificacion.leida && (
+                                      <span
+                                        className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-teal-400"
+                                        aria-label="No leída"
+                                      />
+                                    )}
                                   </div>
                                   <div className="flex-1 min-w-0">
                                     <div className="flex items-start justify-between gap-2 mb-1">

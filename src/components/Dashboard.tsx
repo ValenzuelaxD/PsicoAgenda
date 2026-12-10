@@ -1,23 +1,24 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sidebar } from './Sidebar';
 import { Menu, X } from 'lucide-react';
 import useIsMobile from '../hooks/useIsMobile';
-import { Inicio } from './Inicio';
-import { AgendarCita } from './AgendarCita';
-import { MisCitas } from './MisCitas';
-import { Perfil } from './Perfil';
-import { Historial } from './Historial';
-import { RegistroPaciente } from './RegistroPaciente';
-import { BuscarPaciente } from './BuscarPaciente';
-import { BitacoraPaciente } from './BitacoraPaciente';
-import { VerificarDisponibilidad } from './VerificarDisponibilidad';
-import { ProgramarCita } from './ProgramarCita';
 import { NotificationCenter } from './NotificationCenter';
-import { AdminSolicitudes } from './AdminSolicitudes';
-import { ReportesCitas } from './ReportesCitas';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ThemePreferences, buildThemeShellStyle, buildThemeSurfaceStyle } from '../utils/theme';
+
+const Inicio = lazy(() => import('./Inicio').then((m) => ({ default: m.Inicio })));
+const AgendarCita = lazy(() => import('./AgendarCita').then((m) => ({ default: m.AgendarCita })));
+const MisCitas = lazy(() => import('./MisCitas').then((m) => ({ default: m.MisCitas })));
+const Perfil = lazy(() => import('./Perfil').then((m) => ({ default: m.Perfil })));
+const Historial = lazy(() => import('./Historial').then((m) => ({ default: m.Historial })));
+const RegistroPaciente = lazy(() => import('./RegistroPaciente').then((m) => ({ default: m.RegistroPaciente })));
+const BuscarPaciente = lazy(() => import('./BuscarPaciente').then((m) => ({ default: m.BuscarPaciente })));
+const BitacoraPaciente = lazy(() => import('./BitacoraPaciente').then((m) => ({ default: m.BitacoraPaciente })));
+const VerificarDisponibilidad = lazy(() => import('./VerificarDisponibilidad').then((m) => ({ default: m.VerificarDisponibilidad })));
+const ProgramarCita = lazy(() => import('./ProgramarCita').then((m) => ({ default: m.ProgramarCita })));
+const AdminSolicitudes = lazy(() => import('./AdminSolicitudes').then((m) => ({ default: m.AdminSolicitudes })));
+const ReportesCitas = lazy(() => import('./ReportesCitas').then((m) => ({ default: m.ReportesCitas })));
 
 interface DashboardProps {
   userName: string;
@@ -145,7 +146,13 @@ export function Dashboard({
           >
             <div className="flex items-center justify-between p-4 border-b" style={{ borderColor: 'var(--theme-border)' }}>
               <h3 style={{ color: 'var(--theme-text)' }}>Menú</h3>
-              <button onClick={() => setDrawerOpen(false)} style={{ color: 'var(--theme-text)' }}>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Cerrar menú"
+                className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-md hover:bg-slate-700/40"
+                style={{ color: 'var(--theme-text)' }}
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -204,8 +211,9 @@ export function Dashboard({
             <div className="flex items-center gap-3 min-w-0">
               {isMobile && (
                 <button
+                  type="button"
                   onClick={() => setDrawerOpen(true)}
-                  className="inline-flex sm:hidden p-2 rounded-md bg-slate-700/30 text-slate-100"
+                  className="inline-flex sm:hidden min-h-11 min-w-11 items-center justify-center p-2 rounded-md bg-slate-700/30 text-slate-100"
                   aria-label="Abrir menú"
                 >
                   <Menu className="w-5 h-5" />
@@ -250,7 +258,15 @@ export function Dashboard({
                   transition={{ duration: 0.3 }}
                   className="flex flex-col flex-1 min-h-0"
                 >
-                  {renderView()}
+                  <Suspense
+                    fallback={
+                      <div className="flex flex-1 items-center justify-center py-16 text-sm text-slate-400">
+                        Cargando vista...
+                      </div>
+                    }
+                  >
+                    {renderView()}
+                  </Suspense>
                 </motion.div>
               </AnimatePresence>
             </ErrorBoundary>

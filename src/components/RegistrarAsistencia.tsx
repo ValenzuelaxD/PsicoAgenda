@@ -232,11 +232,11 @@ export function RegistrarAsistencia({ onNavigate }: RegistrarAsistenciaProps) {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-violet-500/10 to-violet-600/10 border-violet-500/30">
+        <Card className="bg-slate-800/60 border-sky-500/30">
           <CardContent className="pt-6">
             <div className="text-center">
               <p className="text-slate-400 mb-1">Pendientes</p>
-              <p className="text-violet-400">{pendientes}</p>
+              <p className="text-sky-300">{pendientes}</p>
             </div>
           </CardContent>
         </Card>

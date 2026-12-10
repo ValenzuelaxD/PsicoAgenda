@@ -877,17 +877,17 @@ export function MisCitas({ userType, onNavigate }: MisCitasProps) {
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-col gap-2 w-full lg:w-auto">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
                     {puedeUnirseVideollamada(cita) && (
-                      <Button size="sm" onClick={() => handleUnirseVideollamada(cita)} className="bg-teal-600 hover:bg-teal-700 w-full lg:w-auto">Unirse a Videollamada</Button>
+                      <Button size="sm" onClick={() => handleUnirseVideollamada(cita)} className="bg-teal-600 hover:bg-teal-700 text-white min-h-10">Unirse a Videollamada</Button>
                     )}
                     {esEstado(cita.estado, ESTADO_CITA.PENDIENTE) && userType === 'psicologo' && (
-                      <Button size="sm" variant="outline" onClick={() => handleConfirmarCita(cita.citaid)} className="border-green-600 text-green-400 hover:bg-green-600/20 w-full lg:w-auto">
+                      <Button size="sm" variant="outline" onClick={() => handleConfirmarCita(cita.citaid)} className="border-green-600 text-green-400 hover:bg-green-600/20 min-h-10">
                         Confirmar Cita
                       </Button>
                     )}
                     {userType === 'psicologo' && (
-                      <Button size="sm" variant="outline" onClick={() => handleModificarCita(cita.citaid)} className="border-violet-600 text-violet-400 hover:bg-violet-600/20 w-full lg:w-auto">
+                      <Button size="sm" variant="outline" onClick={() => handleModificarCita(cita.citaid)} className="border-sky-500/60 text-sky-300 hover:bg-sky-500/15 min-h-10">
                         <Edit className="w-4 h-4 mr-2" />
                         Modificar
                       </Button>
@@ -897,7 +897,7 @@ export function MisCitas({ userType, onNavigate }: MisCitasProps) {
                         variant="outline"
                         size="sm"
                         onClick={() => handleModificarCita(cita.citaid)}
-                        className="border-violet-600 text-violet-400 hover:bg-violet-600/20 w-full lg:w-auto"
+                        className="border-sky-500/60 text-sky-300 hover:bg-sky-500/15 min-h-10"
                       >
                         Reagendar
                       </Button>
@@ -906,7 +906,7 @@ export function MisCitas({ userType, onNavigate }: MisCitasProps) {
                       variant="outline"
                       size="sm"
                       onClick={() => setCitaACancelar(cita.citaid)}
-                      className="border-red-600 text-red-400 hover:bg-red-600/20 w-full lg:w-auto"
+                      className="border-red-600/70 text-red-400 hover:bg-red-600/20 min-h-10"
                     >
                       <Trash2 className="w-4 h-4 mr-2" />
                       Cancelar
@@ -945,11 +945,11 @@ export function MisCitas({ userType, onNavigate }: MisCitasProps) {
             <Card className="bg-slate-800/60 backdrop-blur-sm border-slate-700">
               <CardContent className="py-10 text-center text-slate-200 space-y-4 min-h-[35vh] sm:min-h-[40vh] lg:min-h-[45vh] flex flex-col items-center justify-center">
                 <div className="space-y-2">
-                  <p className="text-lg sm:text-xl font-semibold">Estas listo para tu proxima sesion?</p>
+                  <p className="text-lg sm:text-xl font-semibold">¿Estás listo para tu próxima sesión?</p>
                   <p className="text-sm text-slate-400">
                     {userType === 'psicologo'
-                      ? 'Aun no hay citas activas. Puedes programar una nueva para tus pacientes.'
-                      : 'Aunque no hay citas actuales, puedes solicitar una nueva facilmente.'}
+                      ? 'Aún no hay citas activas. Puedes programar una nueva para tus pacientes.'
+                      : 'Aunque no hay citas actuales, puedes solicitar una nueva fácilmente.'}
                   </p>
                 </div>
                 <Button
@@ -1049,15 +1049,15 @@ export function MisCitas({ userType, onNavigate }: MisCitasProps) {
                 </CardContent>
               </Card>
               
-              <Card className="bg-gradient-to-br from-violet-500/10 to-violet-600/10 border-violet-500/30">
+              <Card className="bg-slate-800/60 border-sky-500/30">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-slate-400 mb-1">Esta Semana</p>
-                      <p className="text-slate-100">{citasSemana.length} citas</p>
+                      <p className="text-slate-100">{citasSemana.length} {citasSemana.length === 1 ? 'cita' : 'citas'}</p>
                     </div>
-                    <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-violet-600 rounded-xl flex items-center justify-center shadow-lg">
-                      <Calendar className="w-6 h-6 text-white stroke-2" />
+                    <div className="w-12 h-12 bg-sky-500/15 border border-sky-500/30 rounded-xl flex items-center justify-center">
+                      <Calendar className="w-6 h-6 text-sky-300 stroke-2" />
                     </div>
                   </div>
                 </CardContent>
@@ -1259,9 +1259,9 @@ export function MisCitas({ userType, onNavigate }: MisCitasProps) {
                               <div 
                                 className={`w-16 h-16 ${
                                   esModalidadEnLinea(cita.modalidad) 
-                                    ? 'bg-gradient-to-br from-violet-500 to-violet-600' 
-                                    : 'bg-gradient-to-br from-teal-500 to-teal-600'
-                                } rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg overflow-hidden`}
+                                    ? 'bg-sky-500/20 border border-sky-500/40' 
+                                    : 'bg-teal-500/20 border border-teal-500/40'
+                                } rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden`}
                               >
                                 {userType === 'psicologo' && cita.paciente_fotoperfil ? (
                                   <img

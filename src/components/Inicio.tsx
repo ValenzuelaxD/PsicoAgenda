@@ -210,20 +210,26 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
         <div>
           <h1 className="text-slate-100 mb-2">Bienvenido/a, {userName}</h1>
           <p className="text-slate-300">
-            Gestiona las solicitudes de alta de psicologas y su aprobación.
+            Gestiona las solicitudes de alta de psicólogas y su aprobación.
           </p>
         </div>
 
-        <Card className="cursor-pointer hover:shadow-xl transition-all border-teal-500/30 bg-slate-800/50 backdrop-blur-sm" onClick={() => onNavigate('admin-solicitudes')}>
+        <Card
+          role="button"
+          tabIndex={0}
+          className="cursor-pointer hover:shadow-xl transition-all border-teal-500/30 bg-slate-800/50 backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+          onClick={() => onNavigate('admin-solicitudes')}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate('admin-solicitudes'); } }}
+        >
           <CardContent className="pt-6">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                <FileText className="w-6 h-6 text-white stroke-2" />
+              <div className="w-12 h-12 bg-teal-500/15 border border-teal-500/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                <FileText className="w-6 h-6 text-teal-300 stroke-2" />
               </div>
               <div>
                 <h3 className="text-white mb-1">Revisar Solicitudes</h3>
                 <p className="text-slate-300">
-                  Accede a la bandeja para aprobar o rechazar registros de psicologas.
+                  Accede a la bandeja para aprobar o rechazar registros de psicólogas.
                 </p>
               </div>
             </div>
@@ -266,10 +272,10 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-slate-400 mb-1">Sesiones Totales</p>
-                  <p className="text-slate-100">{pacienteData.sesionesTotales} Sesiones</p>
+                  <p className="text-slate-100">{pacienteData.sesionesTotales} {pacienteData.sesionesTotales === 1 ? 'Sesión' : 'Sesiones'}</p>
                 </div>
-                <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-violet-600 rounded-xl flex items-center justify-center shadow-lg">
-                  <TrendingUp className="w-6 h-6 text-white stroke-2" />
+                <div className="w-12 h-12 bg-sky-500/15 border border-sky-500/30 rounded-xl flex items-center justify-center">
+                  <TrendingUp className="w-6 h-6 text-sky-300 stroke-2" />
                 </div>
               </div>
             </CardContent>
@@ -393,11 +399,17 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
 
         {/* Recursos Rápidos */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="cursor-pointer hover:shadow-xl transition-all border-violet-500/30 bg-slate-800/50 backdrop-blur-sm" onClick={() => onNavigate('historial')}>
+          <Card
+            role="button"
+            tabIndex={0}
+            className="cursor-pointer hover:shadow-xl transition-all border-sky-500/30 bg-slate-800/50 backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+            onClick={() => onNavigate('historial')}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate('historial'); } }}
+          >
             <CardContent className="pt-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-violet-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                  <FileText className="w-6 h-6 text-white stroke-2" />
+                <div className="w-12 h-12 bg-sky-500/15 border border-sky-500/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-6 h-6 text-sky-300 stroke-2" />
                 </div>
                 <div>
                   <h3 className="text-white mb-1">Historial Clínico</h3>
@@ -409,11 +421,17 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
             </CardContent>
           </Card>
 
-          <Card className="cursor-pointer hover:shadow-xl transition-all border-teal-500/30 bg-slate-800/50 backdrop-blur-sm" onClick={() => onNavigate('perfil')}>
+          <Card
+            role="button"
+            tabIndex={0}
+            className="cursor-pointer hover:shadow-xl transition-all border-teal-500/30 bg-slate-800/50 backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+            onClick={() => onNavigate('perfil')}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate('perfil'); } }}
+          >
             <CardContent className="pt-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                  <FileText className="w-6 h-6 text-white stroke-2" />
+                <div className="w-12 h-12 bg-teal-500/15 border border-teal-500/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-6 h-6 text-teal-300 stroke-2" />
                 </div>
                 <div>
                   <h3 className="text-white mb-1">Mi Perfil</h3>
@@ -496,15 +514,15 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
             </CardContent>
           </Card>
 
-          <Card className="border-violet-500/30 shadow-lg hover:shadow-xl transition-shadow bg-slate-800/50 backdrop-blur-sm">
+          <Card className="border-sky-500/30 shadow-lg hover:shadow-xl transition-shadow bg-slate-800/50 backdrop-blur-sm">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-slate-400 mb-1">Pacientes Activos</p>
-                  <p className="text-slate-100">{psicologoData.pacientesActivos} Pacientes</p>
+                  <p className="text-slate-100">{psicologoData.pacientesActivos} {psicologoData.pacientesActivos === 1 ? 'Paciente' : 'Pacientes'}</p>
                 </div>
-                <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-violet-600 rounded-xl flex items-center justify-center shadow-lg">
-                  <TrendingUp className="w-6 h-6 text-white stroke-2" />
+                <div className="w-12 h-12 bg-sky-500/15 border border-sky-500/30 rounded-xl flex items-center justify-center">
+                  <TrendingUp className="w-6 h-6 text-sky-300 stroke-2" />
                 </div>
               </div>
             </CardContent>
@@ -686,11 +704,17 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
 
         {/* Acciones Rápidas */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="cursor-pointer hover:shadow-xl transition-all border-teal-500/30 bg-slate-800/50 backdrop-blur-sm" onClick={() => onNavigate('registro-paciente')}>
+          <Card
+            role="button"
+            tabIndex={0}
+            className="cursor-pointer hover:shadow-xl transition-all border-teal-500/30 bg-slate-800/50 backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+            onClick={() => onNavigate('registro-paciente')}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate('registro-paciente'); } }}
+          >
             <CardContent className="pt-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                  <FileText className="w-6 h-6 text-white stroke-2" />
+                <div className="w-12 h-12 bg-teal-500/15 border border-teal-500/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-6 h-6 text-teal-300 stroke-2" />
                 </div>
                 <div>
                   <h3 className="text-slate-100 mb-1">Registrar Paciente</h3>
@@ -702,11 +726,17 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
             </CardContent>
           </Card>
 
-          <Card className="cursor-pointer hover:shadow-xl transition-all border-violet-500/30 bg-slate-800/50 backdrop-blur-sm" onClick={() => onNavigate('buscar-paciente')}>
+          <Card
+            role="button"
+            tabIndex={0}
+            className="cursor-pointer hover:shadow-xl transition-all border-sky-500/30 bg-slate-800/50 backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+            onClick={() => onNavigate('buscar-paciente')}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate('buscar-paciente'); } }}
+          >
             <CardContent className="pt-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-violet-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                  <FileText className="w-6 h-6 text-white stroke-2" />
+                <div className="w-12 h-12 bg-sky-500/15 border border-sky-500/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-6 h-6 text-sky-300 stroke-2" />
                 </div>
                 <div>
                   <h3 className="text-slate-100 mb-1">Buscar Paciente</h3>

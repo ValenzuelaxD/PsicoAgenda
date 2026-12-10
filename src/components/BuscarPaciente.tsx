@@ -613,8 +613,8 @@ export function BuscarPaciente({ onNavigate }: BuscarPacienteProps) {
                                 <CardHeader>
                                   <div className="flex items-start justify-between">
                                     <div className="flex items-start gap-4">
-                                      <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-violet-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                                        <FileText className="w-6 h-6 text-white stroke-2" />
+                                      <div className="w-12 h-12 bg-sky-500/15 border border-sky-500/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <FileText className="w-6 h-6 text-sky-300 stroke-2" />
                                       </div>
                                       <div>
                                         <CardTitle className="text-slate-100">{sesion.diagnostico}</CardTitle>

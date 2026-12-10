@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Autenticar } from './components/Autenticar';
 import { Dashboard } from './components/Dashboard';
 import { SplashScreen } from './components/SplashScreen';
@@ -50,7 +51,7 @@ export default function App() {
     };
 
     // Esperar a que se complete el splash antes de verificar autenticación
-    const timer = setTimeout(checkAuthentication, 3000);
+    const timer = setTimeout(checkAuthentication, 1800);
     return () => clearTimeout(timer);
   }, []);
 
@@ -165,7 +166,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {isLoggingOut ? (
         <LoadingSplash message="Cerrando sesión..." />
       ) : !isAuthenticated ? (
@@ -183,6 +184,6 @@ export default function App() {
         />
       )}
       <Toaster position="top-right" richColors />
-    </>
+    </MotionConfig>
   );
 }

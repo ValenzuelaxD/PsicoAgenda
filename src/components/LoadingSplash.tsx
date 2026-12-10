@@ -7,52 +7,36 @@ interface LoadingSplashProps {
 export function LoadingSplash({ message = 'Cargando...' }: LoadingSplashProps) {
   return (
     <div
-      className="fixed inset-0 z-50 bg-gradient-to-br from-teal-500 via-teal-600 to-violet-600 flex flex-col items-center justify-center"
-      style={{ opacity: 1 }}
+      className="fixed inset-0 z-50 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex flex-col items-center justify-center"
+      role="status"
+      aria-live="polite"
     >
-      {/* Logo con animación */}
-      <div className="mb-8" style={{ transform: 'scale(1)', opacity: 1 }}>
+      <div className="mb-8">
         <img
           src={logo}
           alt="PsicoAgenda"
-          className="h-32 w-auto"
-          style={{ animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite' }}
+          className="h-28 w-28 rounded-2xl object-cover border border-slate-700/80 shadow-2xl"
+          style={{ animation: 'pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite' }}
         />
       </div>
 
-      {/* Texto de carga */}
-      <div
-        className="text-center"
-        style={{ transform: 'translateY(0)', opacity: 1 }}
-      >
-        <p className="text-white mb-4">{message}</p>
-        
-        {/* Spinner */}
-        <div className="flex gap-2 justify-center">
+      <div className="text-center">
+        <p className="text-slate-100 font-medium mb-4">{message}</p>
+
+        <div className="flex gap-2 justify-center" aria-hidden="true">
           <div
-            className="w-3 h-3 bg-white rounded-full"
-            style={{ animation: 'bounce 1s infinite' }}
+            className="w-2.5 h-2.5 bg-teal-400 rounded-full"
+            style={{ animation: 'pulse 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite' }}
           />
           <div
-            className="w-3 h-3 bg-white rounded-full"
-            style={{ animation: 'bounce 1s infinite 0.2s' }}
+            className="w-2.5 h-2.5 bg-teal-400/75 rounded-full"
+            style={{ animation: 'pulse 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite 0.2s' }}
           />
           <div
-            className="w-3 h-3 bg-white rounded-full"
-            style={{ animation: 'bounce 1s infinite 0.4s' }}
+            className="w-2.5 h-2.5 bg-teal-400/50 rounded-full"
+            style={{ animation: 'pulse 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite 0.4s' }}
           />
         </div>
-      </div>
-
-      {/* Barra de progreso */}
-      <div
-        className="mt-8 h-1 bg-white/30 rounded-full overflow-hidden"
-        style={{ width: '60%', maxWidth: '240px' }}
-      >
-        <div
-          className="h-full bg-white rounded-full"
-          style={{ animation: 'slide 1.5s infinite' }}
-        />
       </div>
     </div>
   );
