@@ -7,16 +7,32 @@ import { DayPicker } from "react-day-picker@8.10.1";
 import { cn } from "./utils";
 import { buttonVariants } from "./button";
 
+const DIAS_SEMANA_ES = ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+
+function formatCaptionEs(month: Date) {
+  const formatted = new Intl.DateTimeFormat("es-MX", {
+    month: "long",
+    year: "numeric",
+  }).format(month);
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+}
+
 function Calendar({
   className,
   classNames,
   showOutsideDays = true,
+  formatters,
   ...props
 }: React.ComponentProps<typeof DayPicker>) {
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
       numberOfMonths={1}
+      formatters={{
+        formatCaption: formatCaptionEs,
+        formatWeekdayName: (date) => DIAS_SEMANA_ES[date.getDay()],
+        ...formatters,
+      }}
       className={cn("p-2 sm:p-3", className)}
       classNames={{
         months: "flex w-full justify-center",

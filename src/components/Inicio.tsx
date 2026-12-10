@@ -474,7 +474,7 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-0 space-y-6 sm:space-y-8">
         {/* Header */}
         <div>
-          <h1 className="text-slate-100 mb-2">Bienvenido/a, Dr. {userName}</h1>
+          <h1 className="text-slate-100 mb-2">Bienvenido/a, {userName}</h1>
           <p className="text-slate-300">
             Panel de control para gestión de pacientes y citas
           </p>
@@ -685,7 +685,7 @@ export function Inicio({ userName, userType, onNavigate }: InicioProps) {
         </Card>
 
         {/* Acciones Rápidas */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card className="cursor-pointer hover:shadow-xl transition-all border-teal-500/30 bg-slate-800/50 backdrop-blur-sm" onClick={() => onNavigate('registro-paciente')}>
             <CardContent className="pt-6">
               <div className="flex items-start gap-4">

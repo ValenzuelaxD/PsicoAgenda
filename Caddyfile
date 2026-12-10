@@ -1,0 +1,24 @@
+# Para demo por IP usa :80.
+# Cuando conectes el dominio, reemplaza ":80" por:
+# psicoagenda.online, www.psicoagenda.online
+:80 {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy api:3001
+	}
+
+	handle /uploads/* {
+		reverse_proxy api:3001
+	}
+
+	handle /test-db {
+		reverse_proxy api:3001
+	}
+
+	handle {
+		root * /srv/www
+		try_files {path} /index.html
+		file_server
+	}
+}

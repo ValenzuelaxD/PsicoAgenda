@@ -135,15 +135,15 @@ export function AdminSolicitudes() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="w-full max-w-6xl mx-auto space-y-6">
       <div>
-        <h1 className="text-slate-100 mb-1">Solicitudes de Psicologas</h1>
+        <h1 className="text-slate-100 mb-1">Solicitudes de Psicólogas</h1>
         <p className="text-slate-300">
           Revisa, <span className="text-teal-300">aprueba</span> o <span className="text-rose-300">rechaza</span> las altas pendientes.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="bg-slate-800/50 border-amber-500/30">
           <CardContent className="pt-6">
             <p className="text-slate-400 text-sm">Pendientes</p>
@@ -209,15 +209,15 @@ export function AdminSolicitudes() {
                   </div>
 
                   <div className="text-sm text-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <p><span className="text-slate-400">Cedula:</span> {solicitud.cedulaprofesional}</p>
+                    <p><span className="text-slate-400">Cédula:</span> {solicitud.cedulaprofesional}</p>
                     <p><span className="text-slate-400">Especialidad:</span> {solicitud.especialidad || 'Sin especificar'}</p>
-                    <p><span className="text-slate-400">Telefono:</span> {solicitud.telefono || 'No capturado'}</p>
-                    <p><span className="text-slate-400">Solicitud:</span> {new Date(solicitud.fechasolicitud).toLocaleString()}</p>
+                    <p><span className="text-slate-400">Teléfono:</span> {solicitud.telefono || 'No capturado'}</p>
+                    <p><span className="text-slate-400">Solicitud:</span> {new Date(solicitud.fechasolicitud).toLocaleString('es-MX')}</p>
                   </div>
 
                   {!!solicitud.motivorevision && (
                     <p className="text-sm text-slate-300 rounded-md bg-slate-800 p-2 border border-slate-700">
-                      <span className="text-slate-400">Motivo de revision:</span> {solicitud.motivorevision}
+                      <span className="text-slate-400">Motivo de revisión:</span> {solicitud.motivorevision}
                     </p>
                   )}
 

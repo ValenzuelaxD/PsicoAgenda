@@ -460,16 +460,13 @@ export function Perfil({ userName, userType, onProfileUpdated, themePreferences,
 
               <div className="space-y-2">
                 <Label htmlFor="fecha-nacimiento" className="text-slate-200">Fecha de Nacimiento</Label>
-                <div className="relative">
-                  <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <Input
-                    id="fecha-nacimiento"
-                    type="date"
-                    value={fechaNacimiento}
-                    onChange={(e) => setFechaNacimiento(e.target.value)}
-                    className="pl-10 bg-slate-700 border-slate-600 text-slate-100"
-                  />
-                </div>
+                <Input
+                  id="fecha-nacimiento"
+                  type="date"
+                  value={fechaNacimiento}
+                  onChange={(e) => setFechaNacimiento(e.target.value)}
+                  className="bg-slate-700 border-slate-600 text-slate-100"
+                />
               </div>
 
               <div className="space-y-2">

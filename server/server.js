@@ -30,9 +30,6 @@ async function verifyDatabaseConnection() {
     return true;
   } catch (error) {
     console.error('❌ Error de conexión a Base de Datos:', error.message);
-    console.log('\n⚠️  IMPORTANTE:');
-    console.log('   Si usas Cloud SQL Proxy, ejecuta en otra terminal:');
-    console.log('   cloud_sql_proxy -instances=PROJECT:REGION:INSTANCE=tcp:5433\n');
     dbConnected = false;
     return false;
   }
@@ -87,9 +84,7 @@ async function startServer() {
     
     if (!connected) {
       console.log('\n⚠️  ADVERTENCIA: El servidor está corriendo pero sin conexión a BD');
-      console.log('   Por favor, asegúrate de que:');
-      console.log('   1. Cloud SQL Proxy está corriendo');
-      console.log('   2. Las credenciales en .env son correctas\n');
+      console.log('   Verifica que PostgreSQL esté activo y las credenciales en server/.env sean correctas.\n');
     }
   });
 }

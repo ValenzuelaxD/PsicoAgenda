@@ -432,13 +432,13 @@ export function ReportesCitas() {
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <Card className="bg-slate-800/50 backdrop-blur-sm border-slate-700">
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-400 mb-1">Total Citas</p>
-                <p className="text-slate-100">{loading ? '...' : resumen?.total_citas ?? 0}</p>
+                <p className="text-2xl font-semibold text-slate-100">{loading ? '...' : resumen?.total_citas ?? 0}</p>
               </div>
               <Calendar className="w-6 h-6 text-teal-400" />
             </div>
@@ -450,7 +450,7 @@ export function ReportesCitas() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-400 mb-1">Pacientes Activos</p>
-                <p className="text-slate-100">{loading ? '...' : resumen?.pacientes_activos ?? 0}</p>
+                <p className="text-2xl font-semibold text-slate-100">{loading ? '...' : resumen?.pacientes_activos ?? 0}</p>
               </div>
               <Users className="w-6 h-6 text-violet-400" />
             </div>
@@ -462,7 +462,7 @@ export function ReportesCitas() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-400 mb-1">Horas de Terapia</p>
-                <p className="text-slate-100">{loading ? '...' : resumen?.horas_terapia ?? 0}</p>
+                <p className="text-2xl font-semibold text-slate-100">{loading ? '...' : resumen?.horas_terapia ?? 0}</p>
               </div>
               <Clock className="w-6 h-6 text-amber-400" />
             </div>
@@ -474,7 +474,7 @@ export function ReportesCitas() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-400 mb-1">Pendientes</p>
-                <p className="text-slate-100">{loading ? '...' : resumen?.citas_pendientes ?? 0}</p>
+                <p className="text-2xl font-semibold text-slate-100">{loading ? '...' : resumen?.citas_pendientes ?? 0}</p>
               </div>
               <TrendingUp className="w-6 h-6 text-green-400" />
             </div>

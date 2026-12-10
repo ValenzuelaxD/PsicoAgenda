@@ -139,9 +139,12 @@ export function Dashboard({
             onClick={() => setDrawerOpen(false)}
             aria-hidden
           />
-          <aside className="fixed left-0 top-0 z-50 h-[100dvh] w-[85vw] max-w-72 shadow-2xl flex flex-col" style={buildThemeSurfaceStyle(themePreferences)}>
+          <aside
+            className="fixed left-0 top-0 bottom-0 z-50 h-screen w-[85vw] max-w-72 shadow-2xl flex flex-col"
+            style={{ ...buildThemeSurfaceStyle(themePreferences), height: '100dvh' }}
+          >
             <div className="flex items-center justify-between p-4 border-b" style={{ borderColor: 'var(--theme-border)' }}>
-              <h3 style={{ color: 'var(--theme-text)' }}>Menu</h3>
+              <h3 style={{ color: 'var(--theme-text)' }}>Menú</h3>
               <button onClick={() => setDrawerOpen(false)} style={{ color: 'var(--theme-text)' }}>
                 <X className="w-5 h-5" />
               </button>
@@ -223,7 +226,8 @@ export function Dashboard({
         </div>
 
         <div 
-          className="relative z-10 p-4 sm:p-6 lg:p-8 h-[calc(100svh-72px)] min-h-[calc(100svh-72px)] flex flex-col"
+          className="relative z-10 p-4 sm:p-6 lg:p-8 flex flex-col"
+          style={{ minHeight: 'calc(100vh - 72px)' }}
         >
           <div 
             className={`theme-readable relative z-10 flex flex-col flex-1 min-h-0 ${themePreferences.mode === 'light' ? 'theme-light' : ''}`}

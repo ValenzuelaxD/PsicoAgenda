@@ -43,17 +43,17 @@
 .landing-orb {
   position: absolute;
   border-radius: 999px;
-  filter: blur(0);
-  opacity: 0.55;
+  filter: blur(90px);
+  opacity: 0.42;
   animation: landing-float 12s ease-in-out infinite;
 }
 
 .landing-orb--one {
-  width: 320px;
-  height: 320px;
-  background: rgba(20, 184, 166, 0.25);
-  top: -80px;
-  left: -40px;
+  width: 360px;
+  height: 360px;
+  background: rgba(20, 184, 166, 0.32);
+  top: -120px;
+  left: -80px;
 }
 
 .landing-orb--two {
@@ -290,13 +290,13 @@
 .landing-benefit {
   padding: 1.1rem 1.2rem;
   border-radius: 18px;
-  background: rgba(139, 92, 246, 0.22);
-  border: 1px solid rgba(139, 92, 246, 0.45);
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid var(--landing-border-soft);
 }
 
 .landing-benefit--accent {
-  background: rgba(139, 92, 246, 0.22);
-  border-color: rgba(139, 92, 246, 0.45);
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(139, 92, 246, 0.18));
+  border-color: rgba(20, 184, 166, 0.45);
 }
 
 .landing-benefit h3 {
@@ -380,7 +380,19 @@
 .landing-grid {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .landing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .landing-card {
@@ -549,12 +561,13 @@
 }
 
 .landing-logo-wrap img {
-  width: clamp(180px, 28vw, 360px);
-  height: clamp(180px, 28vw, 360px);
-  border-radius: 0;
-  background: none;
-  border: none;
-  box-shadow: 0 18px 36px rgba(2, 6, 23, 0.45);
+  width: clamp(110px, 14vw, 160px);
+  height: clamp(110px, 14vw, 160px);
+  border-radius: 28px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--landing-border);
+  object-fit: cover;
+  box-shadow: 0 18px 36px rgba(2, 6, 23, 0.5);
 }
 
 .landing-logo-wrap p {
@@ -657,11 +670,26 @@
 @media (max-width: 768px) {
   .landing-nav {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .landing-tagline {
+    display: none;
+  }
+
+  .landing-nav-actions {
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+
+  .landing-link {
+    font-size: 0.875rem;
   }
 
   .landing-hero {
-    padding-top: 1rem;
+    padding-top: 1.25rem;
   }
 
   .landing-hero-card {

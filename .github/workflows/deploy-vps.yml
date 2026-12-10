@@ -1,0 +1,75 @@
+name: Deploy PsicoAgenda to VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build frontend
+        env:
+          VITE_API_URL: ""
+        run: npm run build
+
+      - name: Package deployment bundle
+        run: |
+          tar \
+            --exclude="server/node_modules" \
+            --exclude="server/.env" \
+            --exclude="server/uploads" \
+            -czf /tmp/psicoagenda-deploy.tar.gz \
+            docker-compose.yml \
+            Caddyfile \
+            build \
+            server
+
+      - name: Setup SSH key
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/vps_key
+          chmod 600 ~/.ssh/vps_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Upload and deploy on VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          scp -i ~/.ssh/vps_key -o BatchMode=yes /tmp/psicoagenda-deploy.tar.gz "${VPS_USER}@${VPS_HOST}:/tmp/psicoagenda-deploy.tar.gz"
+          ssh -i ~/.ssh/vps_key -o BatchMode=yes "${VPS_USER}@${VPS_HOST}" '
+            set -e
+            mkdir -p /srv/apps/psicoagenda/build
+            rm -rf /srv/apps/psicoagenda/build/*
+            tar -xzf /tmp/psicoagenda-deploy.tar.gz -C /srv/apps/psicoagenda
+            rm -f /tmp/psicoagenda-deploy.tar.gz
+            cd /srv/apps/psicoagenda
+            docker compose up -d --build
+            docker compose restart web
+            sleep 3
+            curl -fsS http://127.0.0.1/test-db > /dev/null
+            curl -fsS http://127.0.0.1/ > /dev/null
+            echo "Deploy and healthcheck OK"
+          '

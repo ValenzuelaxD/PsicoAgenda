@@ -17,7 +17,7 @@ export function Sidebar({ currentView, userType, onNavigate, themePreferences, i
   // Desktop: fixed sidebar visible on sm+; Mobile: render full-width content suitable for Drawer
   const containerClass = isMobile
     ? 'w-full h-full min-h-0 bg-gradient-to-b from-slate-800 to-slate-900 flex flex-col z-50 overflow-y-scroll sidebar-scrollbar [scrollbar-gutter:stable]'
-    : 'hidden sm:flex fixed left-0 top-0 h-[100dvh] w-64 bg-gradient-to-b from-slate-800 to-slate-900 border-r border-slate-700 flex flex-col shadow-2xl z-50 overflow-y-scroll sidebar-scrollbar [scrollbar-gutter:stable]';
+    : 'hidden sm:flex fixed left-0 top-0 bottom-0 h-screen w-64 bg-gradient-to-b from-slate-800 to-slate-900 border-r border-slate-700 flex flex-col shadow-2xl z-50 overflow-y-auto sidebar-scrollbar';
 
   // RF_US_003, RF_US_010-014, RF_US_023, RF_US_002/007
   const pacienteMenuItems = [
@@ -40,7 +40,7 @@ export function Sidebar({ currentView, userType, onNavigate, themePreferences, i
   ];
 
   const adminMenuItems = [
-    { id: 'admin-solicitudes' as ViewType, label: 'Solicitudes Psicologas', icon: ShieldCheck },
+    { id: 'admin-solicitudes' as ViewType, label: 'Solicitudes Psicólogas', icon: ShieldCheck },
   ];
 
   const menuItems = userType === 'admin'
@@ -50,7 +50,13 @@ export function Sidebar({ currentView, userType, onNavigate, themePreferences, i
       : pacienteMenuItems;
 
   return (
-    <aside className={containerClass} style={buildThemeSurfaceStyle(themePreferences)}>
+    <aside
+      className={containerClass}
+      style={{
+        ...buildThemeSurfaceStyle(themePreferences),
+        ...(isMobile ? {} : { height: '100dvh' }),
+      }}
+    >
       {/* Logo */}
       <div className={`${isMobile ? 'p-4' : 'p-6'} border-b`} style={{ borderColor: 'var(--theme-border)' }}>
         <motion.div
@@ -61,7 +67,7 @@ export function Sidebar({ currentView, userType, onNavigate, themePreferences, i
         >
           <img src={logo} alt="PsicoAgenda" className={`${isMobile ? 'h-16' : 'h-20'} w-auto`} />
           <p className="text-center text-sm" style={{ color: 'var(--theme-primary)' }}>
-            {userType === 'admin' ? 'Panel Admin' : userType === 'psicologo' ? 'Panel Psicologo' : 'Panel Paciente'}
+            {userType === 'admin' ? 'Panel Admin' : userType === 'psicologo' ? 'Panel Psicólogo' : 'Panel Paciente'}
           </p>
         </motion.div>
       </div>
